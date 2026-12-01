@@ -5,17 +5,23 @@ tags: [type/project, engineering/making]
 description: "Ten small test tiles and one design card, one setting at a time: what I printed, what I saw, and the rules I kept."
 ---
 
+## In short
+
+Ten small test tiles and one design card, one setting at a time: what I printed, what I saw, and the rules I kept.
+
 ## Why
 
 My first [calibration card](posts/fit-card-calibration) told me what **fits**: holes, nuts, press fits. It didn't tell me what **looks good**, or what my printer can print **without supports**. I wanted both before designing real parts.
 
-## Setup
+## What I used
 
 - Prusa MINI+, 0.4 mm nozzle, textured PEI sheet
 - Black PETG at 240 °C nozzle / 85 °C bed, from a spool open for months and **not dried**
 - One base PrusaSlicer profile (0.2 mm layers), sliced from the command line by my AI-assisted workflow
 
-## Strategy
+## What I did
+
+### Strategy
 
 **Change one setting per print.** Every test tile is the same 36 × 36 × 8 mm block, with:
 - a flat top (shine, ironing)
@@ -28,7 +34,7 @@ A separate **design card** tests overhangs, bridges and small text.
 ![Ten black PETG test tiles laid out in rows, each with a hole and a rounded top edge](images/3d-printing-calibration/tiles-row.jpg)
 *All ten tiles. Same shape, one setting changed on each.*
 
-## What I printed and what I saw
+### What I printed and what I saw
 
 | # | Change | What I saw |
 |---|---|---|
@@ -50,12 +56,13 @@ A separate **design card** tests overhangs, bridges and small text.
 ![Design card with overhang pillars, bridges and small raised and cut text](images/3d-printing-calibration/design-card.jpg)
 *The design card: overhangs on the left, bridges on the right, the unreadable "Ab8" text in front.*
 
-## What I selected
+## The result
+
+### What I selected
 
 **Tiles 1, 5, 9 and 10.** My favourite is **tile 5 (0.12 mm layers)**.
 
-
-## Rules I'm keeping
+### Rules I'm keeping
 
 | Rule | Why |
 |---|---|
@@ -71,4 +78,6 @@ A separate **design card** tests overhangs, bridges and small text.
 3. **Dry the filament first.** The smears, strings and sagging bridges all point at the wet spool.
 4. **Test text before designing labels.**
 
-**Next:** dry the PETG, reprint the bridges with the fan at 100 %, and a bigger text test.
+## ⏭️ What's next
+
+Dry the PETG, reprint the bridges with the fan at 100 %, and a bigger text test.

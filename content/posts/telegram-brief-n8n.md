@@ -6,6 +6,10 @@ cssclasses: [phone-shots]
 description: Two self-hosted n8n workflows send me a short morning brief every day and a homelab health report every Sunday, so I don't have to open five dashboards.
 ---
 
+## In short
+
+Two self-hosted n8n workflows send me a short morning brief every day and a homelab health report every Sunday, so I don't have to open five dashboards.
+
 ## Why
 
 My homelab has a lot of dashboards: Proxmox, Uptime Kuma, Grafana, GitHub, n8n. I didn't want to open each one every day. I also wanted to start the day with the weather, my calendar and my spending so far this month. So now two messages come to me:
@@ -17,7 +21,9 @@ My homelab has a lot of dashboards: Proxmox, Uptime Kuma, Grafana, GitHub, n8n. 
 
 Both run in **n8n**, a self-hosted automation tool, on my home server. Both post to one Telegram group with **topics**:  Brief,  Weekly and  Alerts. Each kind of message has its own thread.
 
-## How the weekly report works
+## What I did
+
+### How the weekly report works
 
 ![Every Sunday the weekly report reads four sources, one code step builds the message, and it goes to Telegram](images/telegram-brief-n8n/pipeline-weekly.svg)
 
@@ -27,7 +33,7 @@ Both run in **n8n**, a self-hosted automation tool, on my home server. Both post
 
 **Least privilege.** The report reads Proxmox with its own user and an **auditor role**: it can read, never change anything. The brief reads my notes with a GitHub token limited to **one repo, read-only**, with an expiry date.
 
-## What the brief shows
+### What the brief shows
 
 - **Weather** for my area: morning, afternoon, night (Open-Meteo, free, no key).
 - **Sun and UV**: sunrise, sunset, UV peak and the hours to cover up.
@@ -40,7 +46,7 @@ No pollen: no free source covers Costa Rica; hopefully this changes in the futur
 ![The morning brief in Telegram, with made-up data](images/telegram-brief-n8n/morning-brief-example.png)
 *An example morning brief. The events, tasks and amounts are made up.*
 
-## What the report shows
+### What the report shows
 
 - **Monitors** up/down, with a trend against last week (↑↓).
 - **Backups**: last week's backup runs, plus the "I'm alive" pings from each nightly backup job.
@@ -53,7 +59,7 @@ No pollen: no free source covers Costa Rica; hopefully this changes in the futur
 ![The weekly report in Telegram, with made-up data](images/telegram-brief-n8n/weekly-report-example.png)
 *An example weekly report. The data is made up; the layout is the real one, made by the workflow's own code.*
 
-## Making it short
+### Making it short
 
 The first version was far too long. Six small rounds later: one line per area, tables in monospace so they line up on a phone, and the long lists folded into expandable quotes.
 

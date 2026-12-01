@@ -12,7 +12,9 @@ description: "I printed one fit-test card to learn how my Prusa MINI+ really pri
 - **Bonus:** I built the same card in three CAD tools and sliced it in two slicers, to pick my default tools.
 - **Result:** round holes print 0.1–0.4 mm small, hexes print exact. My rules are in the table below.
 
-## Three CAD tools
+## What I did
+
+### 1. Three CAD tools
 
 | | text-to-CAD | FreeCAD + MCP | SolidCraft |
 |---|---|---|---|
@@ -28,20 +30,20 @@ All three agree within 0.1 % on volume. FreeCAD's first card had zero volume (th
 
 **My pick:** text-to-CAD. The part is plain code I can read, change and keep in git, and it checks itself. I'll keep trying the others and new tools as they come out.
 
-## Two slicers
+### 2. Two slicers
 
 OrcaSlicer and PrusaSlicer gave the same slice for my Prusa MINI+ (PETG, 0.2 mm layers): 1 h 05 min vs 58 min, the difference being one extra wall.
 
 **What broke:** my first PrusaSlicer run from the command line silently fell back to a generic 200 mm printer with no bed probing. Now a small script builds the full MINI profile and refuses any bed that isn't 180 × 180 mm. **Before printing a file you didn't slice by hand, open the G-code and check it.**
 
-## The print
+### 3. The print
 
 One hour of printing. A first-layer Live Z of -1.500 gave an even first layer. My PETG was wet, so it strung a lot, and the 3.2 mm labels came out unreadable.
 
 ![The printed card with two heat-set inserts pressed in, an M3 nut, an M3 bolt and the printed pin beside it](images/fit-card-calibration/fit-card-parts.jpg)
 *The card after testing: two inserts set, and the parts I checked against it.*
 
-## What fits
+## The result
 
 | Test | Result | My rule |
 |---|---|---|
@@ -60,4 +62,6 @@ The caliper explained why: round holes 3.0 / 3.2 / 3.4 printed at 2.6 / 2.9 / 3.
 4. **Labels: at least 5 mm tall and 0.6 mm deep.**
 5. **Keep PETG dry.**
 
-**Next:** I used the 0.3 mm free fit for the slot of my iPad stand: [My iPad as a second monitor, on a 3D printed stand](posts/ipad-second-monitor-stand).
+## ⏭️ What's next
+
+I used the 0.3 mm free fit for the slot of my iPad stand: [My iPad as a second monitor, on a 3D printed stand](posts/ipad-second-monitor-stand).
