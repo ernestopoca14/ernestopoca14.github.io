@@ -5,24 +5,18 @@ tags: [type/project, homelab/backups, computing/linux]
 description: A corrupted 1 TB drive stopped my home server at boot; I lost only movies, by luck, and spent the next week fixing why luck was all I had.
 ---
 
-## What happened
+## In short
+
+A corrupted 1 TB drive stopped my home server at boot; I lost only movies, by luck, and spent the next week fixing why luck was all I had.
+
+## Why
 
 On 2026-10-12 the 1 TB hard drive in my home server got corrupted. It held my movies, photos and the server's own backups. Worse, the server **stopped booting**:
 
 ![A Linux console in emergency mode after timing out waiting for the data disk](images/my-hard-drive-died/emergency-mode-example.png)
 *A recreated example of the screen: the same messages, without my disk's ID.*
 
-## Getting it to boot again
-
-Linux was waiting for a disk listed in `/etc/fstab` (the list of disks to mount at boot) that would never answer. At the console:
-
-1. `nano /etc/fstab`: put a `#` in front of the dead disk's line.
-2. `systemctl reboot` (plain `reboot` isn't found in emergency mode).
-3. In Proxmox, turn off the backup storage on the dead disk, so backups don't fill the small boot SSD.
-
-The server came back. Apps on the boot SSD ran; apps that needed the big drive stayed down.
-
-## What I lost
+### What I lost
 
 | What | Result | Why |
 |---|---|---|
@@ -33,7 +27,19 @@ The server came back. Apps on the boot SSD ran; apps that needed the big drive s
 
 None of that was a plan. **I had no second copy of anything**, and I got lucky.
 
-## What I changed
+## What I did
+
+### 1. Getting it to boot again
+
+Linux was waiting for a disk listed in `/etc/fstab` (the list of disks to mount at boot) that would never answer. At the console:
+
+1. `nano /etc/fstab`: put a `#` in front of the dead disk's line.
+2. `systemctl reboot` (plain `reboot` isn't found in emergency mode).
+3. In Proxmox, turn off the backup storage on the dead disk, so backups don't fill the small boot SSD.
+
+The server came back. Apps on the boot SSD ran; apps that needed the big drive stayed down.
+
+### 2. What I changed
 
 - **New 1 TB SSD**, mounted with **`nofail`**: if it dies, the server still boots and only the apps that need it stop.
 

@@ -6,9 +6,17 @@ cssclasses: [small-photos]
 description: I wrapped the handles of two mini pliers in 1.18 mm microcord, for a better grip and a better look, with one cord, scissors and a candle.
 ---
 
+## In short
+
+I wrapped the handles of two mini pliers in 1.18 mm microcord, for a better grip and a better look, with one cord, scissors and a candle.
+
 ![Both mini pliers with their new microcord handles: orange on the flat-nose, blue on the water pump pliers](images/microcord-pliers-handles/00-finished.jpg)
 
 Finished mini pliers with the handles.
+
+## Why
+
+Two reasons: **grip and looks.** Bare metal handles are slippery and cold. Cord gives my fingers something to hold, and now each pliers has its own color, so I can tell them apart in the bag.
 
 ## What I used
 
@@ -19,11 +27,7 @@ Finished mini pliers with the handles.
 | Tools  | Scissors, and a candle to melt the ends                                     |
 | Time   | Each handle took about 5 minutes, from the first loop to the melted end     |
 
-## Why
-
-Two reasons: **grip and looks.** Bare metal handles are slippery and cold. Cord gives my fingers something to hold, and now each pliers has its own color, so I can tell them apart in the bag.
-
-## How I wrapped them
+## What I did
 
 I think the method is called whipping: you lay a loop of cord along the handle, wrap tight turns over it, then pull the end back under the turns so it locks itself. No glue, no knot that sticks out.
 
@@ -57,6 +61,6 @@ I think the method is called whipping: you lay a loop of cord along the handle, 
 
 The water pump pliers got the same steps, in blue.
 
-## What I learned
+## Lessons
 
 - **Melt, don't just cut.** A cut end of nylon cord frays; a quick pass over a flame seals it. Keep the flame on the cord, not the turns.

@@ -44,7 +44,7 @@ iface nic0 inet manual
 - The audit a few days later counted **511 hangs**, all on 2026-10-21, before the fix.
 - **0 hangs since**, also after two kernel updates and reboots. I checked again on 2026-11-16.
 
-## What I learned
+## Lessons
 
 - "Server is down" and "server is off the network" are different problems. Check `uptime` first.
 - Monitoring on the same box can't tell you the box is unreachable. You need one check from outside.

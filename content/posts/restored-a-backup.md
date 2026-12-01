@@ -5,19 +5,25 @@ tags: [type/project, homelab/backups]
 description: How I restored my main server container from last night's backup, cut off from the network so the copy couldn't touch anything real, and what matched.
 ---
 
+## In short
+
+How I restored my main server container from last night's backup, cut off from the network so the copy couldn't touch anything real, and what matched.
+
 ## Why
 
 > A backup only counts once you've restored from it.
 
 Every night, Proxmox backs up every guest on my home server. The most important one is a single container that runs almost all my apps, including my password manager. The backups said `OK` every night, but I had never restored one. After [my hard drive died](my-hard-drive-died), I didn't want to find out on a bad day that "OK" meant nothing.
 
-## The catch
+## What I did
+
+### 1. The catch
 
 A restored copy is a full clone. Started normally, it would read my email, send messages as if it were the real server, and write to the same data disk. So the copy had to start **cut off** from everything.
 
 ![The backup is restored into a test copy, which is cut off from the network, the data disk and the graphics chip](images/restored-a-backup/isolation-restore.svg)
 
-## What I did
+### 2. The restore
 
 On the Proxmox host (`$DUMP` is the backup folder, `$CT` the container's ID):
 

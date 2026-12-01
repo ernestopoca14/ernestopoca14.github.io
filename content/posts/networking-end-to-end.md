@@ -12,7 +12,7 @@ description: "I wanted one short resource that explains networking from the cabl
 - The idea that tied it all together: **layers**. Each one wraps the message in its own label.
 - The part I use every week: a **6-step troubleshooting ladder**.
 
-## The whole path in one table
+### The whole path in one table
 
 | Layer | Lessons | The idea in one line |
 |---|---|---|
@@ -22,25 +22,25 @@ description: "I wanted one short resource that explains networking from the cabl
 | Transport | 9–10 | A **port** finds the program. **NAT** lets my whole house share one public address |
 | All together | 11–14 | Layers wrap and unwrap, servers hold virtual networks, tunnels let me in, and the ladder finds faults |
 
-## A switch that learns
+## 1️⃣ A switch that learns
 
 Every network card has a **MAC address**. A switch writes down which MAC is on which port. The first message to an unknown device goes to every port; after that, only to the right one.
 
 ![The switch bench: the server sends to the phone, the link to the phone lights up, and the switch table shows two learned MAC addresses](images/networking-end-to-end/switch-bench.png)
 
-## Same street or not?
+## 2️⃣ Same street or not?
 
 `10.0.0.20/24` means the first 24 bits (`10.0.0`) are the street and the last 8 bits are the house: 254 devices. Same street: talk directly. Different street: go through the router.
 
 ![The subnet calculator: 10.0.0.20/24 in blue and orange bits, and 10.0.1.50 marked as a different network that needs a router](images/networking-end-to-end/subnet-bench.png)
 
-## NAT: a one-way door
+## 3️⃣ NAT: a one-way door
 
 My devices share one public address. The router keeps a note of each request going out and only lets in replies that match a note. A stranger's packet has no note, so it's dropped. That's why I never open ports on my router.
 
 ![The NAT bench: the phone visits a website, the router rewrites the address, and the reply comes back through the NAT table](images/networking-end-to-end/nat-bench.png)
 
-## The idea that made it click: wrapping
+## 4️⃣ The idea that made it click: wrapping
 
 On the way out, each layer adds its own label (a header). The receiver peels them off in reverse.
 
@@ -54,7 +54,7 @@ On the way out, each layer adds its own label (a header). The receiver peels the
 
 ![The wrapping bench, fully wrapped: Ethernet, IP, TCP and app data labels around one request, with made-up addresses](images/networking-end-to-end/wrapping-bench.png)
 
-## A real outage, through the layers
+## 5️⃣ A real outage, through the layers
 
 My server's network card froze. Every app was still running, but all of them looked dead from my laptop at once.
 
@@ -63,7 +63,7 @@ My server's network card froze. Every app was still running, but all of them loo
 
 Full story: [A network card that froze my whole server](network-card-froze-server).
 
-## The troubleshooting ladder
+## 6️⃣ The troubleshooting ladder
 
 Climb one rung at a time and stop at the first one that fails.
 
@@ -78,10 +78,12 @@ Climb one rung at a time and stop at the first one that fails.
 
 When many things break at once, the cause is usually low and shared.
 
-## If you're starting
+## Lessons
 
 - **Learn on your own network.** "That's my router" sticks better than any diagram.
 - **One idea per lesson**, and play with it.
 - **Spell out every acronym.** Half my confusion was NAT and DHCP that nobody expanded.
+
+## ⏭️ What's next
 
 Next I'm going one level deeper with the OSI model and TryHackMe's networking rooms.

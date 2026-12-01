@@ -5,9 +5,7 @@ tags: [type/learning, computing/linux, computing/computer-science, engineering/e
 description: Six layers, from a voltage on a wire to the operating system on my laptop, each built from the one below.
 ---
 
-I studied **mechatronics engineering**, so I'd studied most of these pieces before: digital electronics, how transistors and logic gates build a processor, memory, processors, etc. But each one came in a different course, in a different semester, and sometimes it's a bit hard to connect all the contents, to have the whole picture.
-
-So when I started using Linux every day, I wanted to understand everything end to end: **from the voltage in a transistor to my laptop running Linux**, each layer built on the one below.
+## In short
 
 | # | Layer | The idea in one line |
 |---|---|---|
@@ -19,6 +17,12 @@ So when I started using Linux every day, I wanted to understand everything end t
 | 6 | The operating system | One program owns the hardware and shares it fairly |
 
 Each layer hides the details of the one below, so you can think about one level at a time. That's **abstraction**, and it's behind everything in computing.
+
+## Why
+
+I studied **mechatronics engineering**, so I'd studied most of these pieces before: digital electronics, how transistors and logic gates build a processor, memory, processors, etc. But each one came in a different course, in a different semester, and sometimes it's a bit hard to connect all the contents, to have the whole picture.
+
+So when I started using Linux every day, I wanted to understand everything end to end: **from the voltage in a transistor to my laptop running Linux**, each layer built on the one below.
 
 ## 1️⃣ Bits and signals
 
