@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CachyOS, Layer by Layer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a sticky "stack" of layers on the left (top = closest to you, bottom = hardware), the layers explained bottom-up on the right. */
+:root {
+  --bg: #f2f3f8;
+  --surface: #ffffff;
+  --fg: #1a1c29;
+  --muted: #565b74;
+  --line: #d8dbe7;
+  --code-bg: #eaecf4;
+  --accent: #087f71;
+  --accent-soft: #d9f1ec;
+  --deep: #3b3790;
+  --shallow: #0b9a86;
+  --warn: #9a5a00;
+  --warn-soft: #fbefd9;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11121d; --surface: #191b29; --fg: #e5e7f1; --muted: #9ba0bb; --line: #2b2e44;
+    --code-bg: #0c0d16; --accent: #3fd5bd; --accent-soft: #123b36; --deep: #6f69e0; --shallow: #2fc9b1;
+    --warn: #f0b45a; --warn-soft: #3a2b12; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11121d; --surface: #191b29; --fg: #e5e7f1; --muted: #9ba0bb; --line: #2b2e44;
+  --code-bg: #0c0d16; --accent: #3fd5bd; --accent-soft: #123b36; --deep: #6f69e0; --shallow: #2fc9b1;
+  --warn: #f0b45a; --warn-soft: #3a2b12; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+code, kbd, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+p code, li code, td code { background: var(--code-bg); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 0.35em; background: var(--surface); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 750; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 750; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; font-weight: 600; font-family: var(--font-body); }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+.wrap { max-width: 1180px; margin: 0 auto; }
+header.top { padding-block: 3rem 2rem; display: grid; gap: 1rem; max-width: 760px; }
+header.top p.lead { font-size: 1.2rem; color: var(--muted); margin: 0; max-width: 62ch; }
+.howto { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.95rem; color: var(--muted); }
+.howto span::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; border-radius: 2px; margin-right: 0.45em; vertical-align: 0.05em; }
+.howto .k1::before { background: var(--fg); }
+.howto .k2::before { background: var(--accent); }
+.howto .k3::before { background: var(--code-bg); border: 1px solid var(--line); }
+
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 3rem; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
+
+/* The stack navigation */
+nav.stack { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); display: grid; gap: 0.5rem; }
+@media (max-width: 900px) { nav.stack { position: static; } }
+nav.stack .cap { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+nav.stack ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; gap: 3px; }
+nav.stack a {
+  display: grid; grid-template-columns: 1.8rem 1fr; align-items: center; gap: 0.25rem;
+  text-decoration: none; color: #fff; font-size: 0.9rem; line-height: 1.25;
+  padding: 0.42rem 0.6rem; border-radius: 6px;
+  background: color-mix(in oklab, var(--shallow) var(--mix), var(--deep));
+  opacity: 0.88; transition: opacity 0.15s, transform 0.15s;
+}
+nav.stack a .n { font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.85; }
+nav.stack a:hover, nav.stack a.on { opacity: 1; transform: translateX(4px); }
+nav.stack a.on { box-shadow: 0 0 0 2px var(--fg); }
+@media (max-width: 900px) { nav.stack a:hover, nav.stack a.on { transform: none; } }
+nav.stack .you, nav.stack .metal { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-align: center; }
+
+main { display: grid; gap: 3.5rem; min-width: 0; }
+section { display: grid; gap: 1.1rem; min-width: 0; scroll-margin-top: 1rem; }
+section > p, section li { max-width: 68ch; }
+section p { margin: 0; }
+.layer-head { display: grid; gap: 0.35rem; padding-left: 1rem; border-left: 5px solid color-mix(in oklab, var(--shallow) var(--mix), var(--deep)); }
+.layer-head .one { color: var(--muted); font-size: 1.1rem; margin: 0; }
+.block { display: grid; gap: 0.6rem; min-width: 0; }
+.block > h3 { color: var(--muted); font-size: 0.8rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+.did { background: var(--accent-soft); border-radius: 10px; padding: 1rem 1.1rem; display: grid; gap: 0.5rem; }
+.did > h3 { color: var(--accent); }
+.did ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.note { background: var(--warn-soft); border-radius: 10px; padding: 0.85rem 1.1rem; }
+.note strong { color: var(--warn); }
+ul.plain { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+
+/* Command lines */
+.cmds { display: grid; gap: 0.45rem; }
+.cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0.5rem; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 0.55rem 0.55rem 0.55rem 0.8rem; }
+.cmd code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.92rem; }
+.cmd code::before { content: "❯ "; color: var(--accent); }
+.cmd .what { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; margin-top: -0.2rem; }
+.cmd button { font: inherit; font-size: 0.78rem; font-family: var(--font-mono); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.55rem; cursor: pointer; }
+.cmd button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--bg); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td code { white-space: nowrap; }
+
+/* Boot chain */
+.chain { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: stretch; list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.chain li { display: flex; align-items: center; gap: 0.4rem; }
+.chain .box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.7rem; font-size: 0.92rem; line-height: 1.3; }
+.chain .box b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; }
+.chain .box span { color: var(--muted); font-size: 0.82rem; }
+.chain li:not(:last-child)::after { content: "→"; color: var(--accent); font-weight: 600; }
+
+/* Disk bar */
+.disk { display: flex; height: 46px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.disk div { min-width: 7px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--font-mono); font-size: 0.78rem; white-space: nowrap; overflow: hidden; }
+.sw { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; vertical-align: -0.05em; margin-right: 0.4em; }
+.c-win { background: #2f6fd6; }
+.c-msr { background: #7c8197; }
+.c-c { background: #c9a227; }
+.c-lesp { background: #e0623a; }
+.c-btrfs { background: #e89a2c; }
+.c-rec { background: #4aa3c9; }
+
+/* Trust diagram */
+.trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+@media (max-width: 640px) { .trust { grid-template-columns: minmax(0, 1fr); } }
+.party { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.85rem 1rem; display: grid; gap: 0.4rem; align-content: start; }
+.party h4 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
+.party ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; display: grid; gap: 0.25rem; }
+.party.me { border-color: var(--accent); }
+
+/* Folder tree */
+.tree { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem 1rem; overflow-x: auto; }
+.tree pre { margin: 0; font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.7; }
+.tree .c { color: var(--muted); }
+
+/* Timeline */
+.journey { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.journey li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; }
+.journey .t { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+@media (max-width: 520px) { .journey li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
+
+.todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.todo li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); }
+.todo li::before { content: "○"; color: var(--accent); }
+.todo li.now::before { content: "◐"; }
+
+footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) { nav.stack a { transition: none; } html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">MSI GF65 · CachyOS next to Windows 11 · 28 Oct 2026</div>
+    <h1>CachyOS, layer by layer</h1>
+    <p class="lead">Everything we did today, explained from the chip that runs first when you press power up to the git commands you're running now. Each layer only relies on the ones below it, so read from layer 1 up, one at a time.</p>
+    <div class="howto">
+      <span class="k1">What it is</span>
+      <span class="k2">What we did today</span>
+      <span class="k3">Commands to look around (they only read, never change anything)</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="stack" aria-label="Layers">
+      <div class="cap"><span>The stack</span><span>12 layers</span></div>
+      <div class="you">▲ you, typing</div>
+      <ol>
+        <li><a href="#firmware" style="--mix:0%"><span class="n">1</span>Firmware (UEFI)</a></li>
+        <li><a href="#disk" style="--mix:9%"><span class="n">2</span>Disk and partitions</a></li>
+        <li><a href="#grub" style="--mix:18%"><span class="n">3</span>Bootloader (GRUB)</a></li>
+        <li><a href="#kernel" style="--mix:27%"><span class="n">4</span>Linux kernel</a></li>
+        <li><a href="#btrfs" style="--mix:36%"><span class="n">5</span>btrfs and snapshots</a></li>
+        <li><a href="#systemd" style="--mix:45%"><span class="n">6</span>systemd services</a></li>
+        <li><a href="#pacman" style="--mix:55%"><span class="n">7</span>Packages (pacman)</a></li>
+        <li><a href="#desktop" style="--mix:64%"><span class="n">8</span>Desktop and apps</a></li>
+        <li><a href="#shell" style="--mix:73%"><span class="n">9</span>Terminal and shell</a></li>
+        <li><a href="#network" style="--mix:82%"><span class="n">10</span>Networks</a></li>
+        <li><a href="#ssh" style="--mix:91%"><span class="n">11</span>SSH keys and trust</a></li>
+        <li><a href="#git" style="--mix:100%"><span class="n">12</span>Git and GitHub</a></li>
+      </ol>
+      <div class="metal">▼ the hardware</div>
+    </nav>
+
+    <main>
+      <section id="overview">
+        <div class="block">
+          <h2>From power button to prompt</h2>
+          <p>This is the order things happen every time you start the laptop and pick CachyOS. Each arrow is one layer handing over to the next.</p>
+        </div>
+        <ol class="chain">
+          <li><div class="box"><b>Power on</b><span>CPU wakes up</span></div></li>
+          <li><div class="box"><b>Firmware</b><span>reads its boot list</span></div></li>
+          <li><div class="box"><b>GRUB</b><span>shows the menu</span></div></li>
+          <li><div class="box"><b>Kernel</b><span>+ initramfs</span></div></li>
+          <li><div class="box"><b>btrfs</b><span>mounted as /</span></div></li>
+          <li><div class="box"><b>systemd</b><span>starts services</span></div></li>
+          <li><div class="box"><b>Login screen</b><span>your password</span></div></li>
+          <li><div class="box"><b>KDE Plasma</b><span>the desktop</span></div></li>
+          <li><div class="box"><b>Konsole + fish</b><span>your commands</span></div></li>
+        </ol>
+        <p>Windows takes a different road at the GRUB step: GRUB hands over to Windows Boot Manager, which lives on Windows' own small boot partition.</p>
+
+        <div class="block">
+          <h2>The day in order</h2>
+        </div>
+        <ol class="journey">
+          <li><span class="t">Backup</span><span>Copied your Windows home folder to the homelab first (12.7 GB, 50,422 files, checked with <code>tar</code>). Changing partitions can go wrong, so a copy came before anything else.</span></li>
+          <li><span class="t">Windows prep</span><span>Turned off Fast Startup and BitLocker, then shrank C: by 200 GB to make room. Layer 2 explains why.</span></li>
+          <li><span class="t">USB</span><span>Downloaded CachyOS, compared its SHA256 checksum with the published one, and wrote it to the USB with Rufus in DD mode. A checksum is a fingerprint of a file: if it matches, the download is complete and untouched. DD mode copies the image byte for byte, the way CachyOS expects.</span></li>
+          <li><span class="t">Live system</span><span>Started the USB with <kbd>F11</kbd>. A "live" system runs entirely from the USB and memory, so nothing on the disk changes until you click Install.</span></li>
+          <li><span class="t">Install</span><span>In the installer: GRUB as bootloader, partitions by hand, KDE Plasma, your user account. The Summary page listed every disk change before anything was written.</span></li>
+          <li><span class="t">First boot</span><span>Picked <code>cachyos</code> with <kbd>F11</kbd>, saw GRUB find Windows by itself, updated the system and fixed the clock.</span></li>
+          <li><span class="t">Setup</span><span>Installed tools, joined Tailscale, set up Bitwarden in Firefox, made an SSH key for Proxmox and GitHub, started an ssh-agent, and cloned your repos.</span></li>
+        </ol>
+      </section>
+
+      <!-- 1 -->
+      <section id="firmware" style="--mix:0%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 1</span>
+          <h2>Firmware (UEFI)</h2>
+          <p class="one">The small program on the motherboard that runs before any operating system.</p>
+        </div>
+        <p>When you press power, the CPU runs firmware stored on a chip on the motherboard. Old PCs called it BIOS. Modern ones use UEFI, although MSI still calls its settings screen Click BIOS. The firmware checks the hardware, then looks at its <strong>boot list</strong> and starts the first program on it. That list lives in the firmware's own memory (called NVRAM), not on the disk.</p>
+        <ul class="plain">
+          <li><kbd>F11</kbd> at the MSI logo: pick something from the boot list, just this once.</li>
+          <li><kbd>Delete</kbd> at the MSI logo: open Click BIOS settings, where you change the order for good.</li>
+          <li><strong>Secure Boot</strong> only starts programs signed with keys the firmware trusts, mostly Microsoft's. It was already off on your laptop, which CachyOS's GRUB needs.</li>
+        </ul>
+        <div class="did">
+          <h3>What we did today</h3>
+          <ul>
+            <li>Started the USB with <kbd>F11</kbd>.</li>
+            <li>The installer added a <code>cachyos</code> entry to the boot list. <code>Windows Boot Manager</code> stayed first, which is why Windows started on its own after the install.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>efibootmgr</code><button type="button">Copy</button><span class="what">Shows the firmware's boot list and <code>BootOrder</code>. Add <code>sudo</code> in front if it says permission denied.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section id="disk" style="--mix:9%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 2</span>
+          <h2>Disk and partitions</h2>
+          <p class="one">One physical disk, split into labelled areas that each hold one filesystem.</p>
+        </div>
+        <p>Linux shows devices as files under <code>/dev</code>. Your SSD is <code>/dev/nvme0n1</code> (NVMe drive 0, namespace 1), and its partitions are <code>nvme0n1p1</code>, <code>p2</code>, and so on. A <strong>partition table</strong> at the start of the disk (the GPT kind) lists where each partition begins and ends. Each partition is then formatted with a <strong>filesystem</strong>: NTFS for Windows, FAT32 for boot partitions (every firmware can read FAT32), and btrfs for CachyOS.</p>
+        <div class="disk" role="img" aria-label="Disk map: Windows boot 200 MiB, reserved 16 MiB, Windows C: 275.89 GiB, Linux boot 1 GiB, CachyOS 199 GiB, Windows recovery 855 MiB">
+          <div class="c-win" style="flex:0.2"></div>
+          <div class="c-msr" style="flex:0.016"></div>
+          <div class="c-c" style="flex:275.89">Windows C:</div>
+          <div class="c-lesp" style="flex:1"></div>
+          <div class="c-btrfs" style="flex:199">CachyOS /</div>
+          <div class="c-rec" style="flex:0.86"></div>
+        </div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Partition</th><th>Size</th><th>Filesystem</th><th>What it is</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sw c-win"></span><code>p1</code></td><td class="num">200 MiB</td><td>FAT32</td><td>Windows' EFI boot partition. Untouched.</td></tr>
+              <tr><td><span class="sw c-msr"></span><code>p2</code></td><td class="num">16 MiB</td><td>none</td><td>Microsoft reserved space. Untouched.</td></tr>
+              <tr><td><span class="sw c-c"></span><code>p3</code></td><td class="num">275.89 GiB</td><td>NTFS</td><td>Windows C:, shrunk by 200 GB today.</td></tr>
+              <tr><td><span class="sw c-lesp"></span>new</td><td class="num">1 GiB</td><td>FAT32</td><td>Linux EFI boot partition, mounted at <code>/boot/efi</code>. GRUB lives here.</td></tr>
+              <tr><td><span class="sw c-btrfs"></span>new</td><td class="num">199 GiB</td><td>btrfs</td><td>CachyOS: the whole system and your files, mounted at <code>/</code>.</td></tr>
+              <tr><td><span class="sw c-rec"></span><code>p4</code></td><td class="num">855 MiB</td><td>NTFS</td><td>Windows Recovery. Untouched.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>EFI System Partition (ESP):</strong> a small FAT32 partition where the firmware looks for bootloader files. The "boot" flag you ticked in the installer marks a partition as one. Windows' ESP is only 200 MiB and the installer wanted at least 512 MiB, so CachyOS got its own 1 GiB ESP. That kept Windows' boot files completely untouched. Two ESPs on one disk is normal.</p>
+        <div class="did">
+          <h3>Why the Windows prep</h3>
+          <ul>
+            <li><strong>Shrink C:</strong> made the 200 GB of free space the installer filled.</li>
+            <li><strong>BitLocker off:</strong> an encrypted C: is risky to resize and can demand its recovery key after boot changes.</li>
+            <li><strong>Fast Startup off:</strong> it turns "Shut down" into a half-hibernation that leaves C: marked as in use. That's unsafe when another system shares the disk.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>lsblk -f</code><button type="button">Copy</button><span class="what">Every partition with its filesystem and where it's mounted. The two new ones are probably <code>p5</code> and <code>p6</code>.</span></div>
+            <div class="cmd"><code>findmnt /boot/efi</code><button type="button">Copy</button><span class="what">Which partition is the Linux boot partition.</span></div>
+            <div class="cmd"><code>df -h /</code><button type="button">Copy</button><span class="what">How full CachyOS's partition is. <code>-h</code> means human-readable sizes.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section id="grub" style="--mix:18%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 3</span>
+          <h2>Bootloader (GRUB)</h2>
+          <p class="one">The menu that lets you pick an operating system, then starts it.</p>
+        </div>
+        <p>The firmware starts GRUB from the Linux boot partition (the file <code>EFI/cachyos/grubx64.efi</code>). GRUB reads its menu from <code>/boot/grub/grub.cfg</code> and waits a few seconds. Then it either loads the Linux kernel from the btrfs partition, or hands over to Windows Boot Manager on <code>p1</code>. The installer turned on <strong>os-prober</strong>, a tool that searches the other partitions for operating systems. That's how Windows showed up in the menu without any work from us.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Menu entry</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td>CachyOS Linux</td><td>Normal start. It's picked automatically when the countdown ends.</td></tr>
+              <tr><td>Advanced options for CachyOS Linux</td><td>Other installed kernels and a recovery mode.</td></tr>
+              <tr><td>Windows Boot Manager (on /dev/nvme0n1p1)</td><td>Starts Windows.</td></tr>
+              <tr><td>UEFI Firmware Settings</td><td>Jumps straight into Click BIOS.</td></tr>
+              <tr><td>… (EFI BootNext)</td><td>Starts one item from the firmware's boot list, once, such as the USB.</td></tr>
+              <tr><td>CachyOS Linux snapshots</td><td>Starts the system as it was at an earlier snapshot (layer 5).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><strong>Changing the menu:</strong> settings live in <code>/etc/default/grub</code>. After editing that file, rebuild the menu with <code>sudo grub-mkconfig -o /boot/grub/grub.cfg</code>. Never edit <code>grub.cfg</code> itself, because it gets overwritten.</div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>cat /etc/default/grub</code><button type="button">Copy</button><span class="what"><code>cat</code> prints a file. Look for <code>GRUB_TIMEOUT</code>, the countdown in seconds.</span></div>
+            <div class="cmd"><code>sudo ls /boot/efi/EFI</code><button type="button">Copy</button><span class="what">What's on the Linux boot partition. You should see a <code>cachyos</code> folder.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section id="kernel" style="--mix:27%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 4</span>
+          <h2>Linux kernel</h2>
+          <p class="one">The core of the system: it talks to the hardware and runs every other program.</p>
+        </div>
+        <p>The kernel is the one program with full control of the hardware. It contains the drivers (Wi-Fi, touchpad, graphics, the SSD), shares memory and CPU time between programs, and enforces who may read or change which file. Everything above this layer is an ordinary program asking the kernel for things.</p>
+        <p>GRUB also loads an <strong>initramfs</strong>: a tiny starter system in memory that helps the kernel find and open your real disk, then gets out of the way.</p>
+        <p>CachyOS uses its own kernel, <code>linux-cachyos</code>, tuned for a responsive desktop. Its packages come from repos named <code>cachyos-extra-v3</code>: builds for <strong>x86-64-v3</strong>, a level of newer CPU instructions (roughly 2015 and later). The installer checked that your CPU supports it, and that's why you saw <code>_v3</code> in package names.</p>
+        <div class="did">
+          <h3>What we did today</h3>
+          <ul>
+            <li>The kernel came with the install. <code>sudo pacman -Syu</code> can bring a newer one, which takes effect after the next reboot.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>uname -r</code><button type="button">Copy</button><span class="what">The version of the kernel that's running right now.</span></div>
+            <div class="cmd"><code>lscpu | head -20</code><button type="button">Copy</button><span class="what">Your CPU, as the kernel sees it. <code>| head -20</code> keeps only the first 20 lines (layer 9 explains <code>|</code>).</span></div>
+            <div class="cmd"><code>journalctl -k -b -n 30</code><button type="button">Copy</button><span class="what">The last 30 kernel messages since this boot: drivers loading, devices found.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section id="btrfs" style="--mix:36%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 5</span>
+          <h2>btrfs and snapshots</h2>
+          <p class="one">How files are stored on the 199 GiB partition, and how you can go back in time.</p>
+        </div>
+        <p>A filesystem decides how files and folders are laid out on a partition. btrfs is <strong>copy-on-write</strong>: when a file changes, the new version goes to a new spot and the old one stays until nothing needs it anymore. That makes <strong>snapshots</strong> almost free. A snapshot is a frozen view of the system at one moment.</p>
+        <p>btrfs splits the partition into <strong>subvolumes</strong>, such as <code>@</code> for the system (mounted at <code>/</code>) and <code>@home</code> for your files (mounted at <code>/home</code>). They share the same space but are snapshotted separately.</p>
+        <p><strong>snapper</strong> takes a snapshot before and after every pacman install or update. You saw it in the output as <code>root: 19</code> and <code>root: 20</code>. If an update ever breaks the system, pick <em>CachyOS Linux snapshots</em> in GRUB and start the system as it was before.</p>
+        <div class="note"><strong>Snapshots are not backups.</strong> They live on the same disk, so a dead SSD takes them along. They also don't cover <code>/home</code>. Your real backup is the copy on the homelab.</div>
+        <div class="block">
+          <h3>The folder map</h3>
+          <p>Linux has no drive letters. Everything hangs off one top folder, <code>/</code>.</p>
+          <div class="tree"><pre>/                   <span class="c">the top of everything</span>
+├── home/you    <span class="c">your files, also written ~</span>
+│   ├── .ssh        <span class="c">your keys (names starting with . are hidden)</span>
+│   ├── .config     <span class="c">your app settings</span>
+│   ├── code        <span class="c">your cloned repos</span>
+│   └── notes       <span class="c">your Obsidian vault</span>
+├── etc             <span class="c">system settings, as text files</span>
+├── usr             <span class="c">installed programs and libraries</span>
+├── var             <span class="c">logs, caches, data that changes</span>
+├── boot            <span class="c">kernel, initramfs, GRUB menu</span>
+│   └── efi         <span class="c">the Linux boot partition (layer 2)</span>
+├── run/user/1000   <span class="c">temporary files for your login (the ssh-agent socket)</span>
+├── tmp             <span class="c">scratch space, emptied on reboot</span>
+└── dev             <span class="c">devices as files, like /dev/nvme0n1</span></pre></div>
+        </div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>sudo snapper list</code><button type="button">Copy</button><span class="what">Every snapshot, with its number, date and what triggered it.</span></div>
+            <div class="cmd"><code>sudo btrfs subvolume list /</code><button type="button">Copy</button><span class="what">The subvolumes on the partition.</span></div>
+            <div class="cmd"><code>ls -a ~</code><button type="button">Copy</button><span class="what">Your home folder, hidden files included (<code>-a</code> = all).</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section id="systemd" style="--mix:45%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 6</span>
+          <h2>systemd services</h2>
+          <p class="one">The first program the kernel starts. It starts and watches everything else.</p>
+        </div>
+        <p>When the kernel is ready, it starts one program: <strong>systemd</strong>, which gets process number 1. systemd starts everything else in the right order and restarts it if it crashes: the network, the login screen, Tailscale. Each thing it manages is a <strong>unit</strong>, described by a small text file such as <code>tailscaled.service</code>. A program that runs in the background like this is called a <strong>service</strong> (or daemon, hence the "d" in <code>tailscaled</code>).</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Command</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>start</code> / <code>stop</code></td><td>Run or stop it now.</td></tr>
+              <tr><td><code>enable</code> / <code>disable</code></td><td>Start it, or don't, at every boot.</td></tr>
+              <tr><td><code>enable --now</code></td><td>Both: start now and at every boot.</td></tr>
+              <tr><td><code>status</code></td><td>Is it running? Plus its last log lines.</td></tr>
+              <tr><td><code>sudo systemctl …</code></td><td>System services, for the whole machine.</td></tr>
+              <tr><td><code>systemctl --user …</code></td><td>Your own services, running from login to logout.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>What "enable" really does:</strong> you saw <code>Created symlink …/multi-user.target.wants/tailscaled.service</code>. A <em>target</em> is a group of units that should run together, and <code>multi-user.target</code> means "the system is up". A symlink is a shortcut file. Putting a shortcut to Tailscale in that folder means "start Tailscale whenever the system is up".</p>
+        <div class="did">
+          <h3>What we did today</h3>
+          <ul>
+            <li><code>sudo systemctl enable --now tailscaled</code>: Tailscale as a system service.</li>
+            <li><code>systemctl --user enable --now ssh-agent.service</code>: the key holder as your own service.</li>
+            <li><code>~/.config/environment.d/10-ssh-agent.conf</code>: a setting your whole session reads at login, telling every app where the agent is. That's why you had to log out and back in.</li>
+            <li><code>sudo timedatectl set-local-rtc 1</code>: the hardware clock now keeps local time, the way Windows expects, so neither system shows the wrong hour.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>systemctl status tailscaled</code><button type="button">Copy</button><span class="what">Look for <code>active (running)</code>. Press <kbd>q</kbd> to leave.</span></div>
+            <div class="cmd"><code>systemctl --user status ssh-agent</code><button type="button">Copy</button><span class="what">Your own agent service.</span></div>
+            <div class="cmd"><code>journalctl -u tailscaled -n 20</code><button type="button">Copy</button><span class="what">systemd keeps every service's log in one journal. <code>-u</code> = this unit, <code>-n 20</code> = last 20 lines.</span></div>
+            <div class="cmd"><code>timedatectl</code><button type="button">Copy</button><span class="what">Should say <code>RTC in local TZ: yes</code>. If it says no, the clock command wasn't run yet.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section id="pacman" style="--mix:55%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 7</span>
+          <h2>Packages (pacman)</h2>
+          <p class="one">Your app store, run by typing.</p>
+        </div>
+        <p>A <strong>package</strong> is a program plus the instructions to install it. <strong>pacman</strong> downloads packages from <strong>repositories</strong> (repos), checks their signatures so you know who built them, installs them, and remembers every file, so it can update or remove them cleanly later.</p>
+        <p>CachyOS, like Arch Linux which it's based on, is a <strong>rolling release</strong>. There are no big jumps like Windows 10 to 11. Packages update continuously instead. Update about once a week, read the output, and reboot when the kernel was updated.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Line in the output</th><th>What's happening</th></tr></thead>
+            <tbody>
+              <tr><td><code>resolving dependencies</code></td><td>Finding other packages it needs. Obsidian pulled in <code>electron43</code>.</td></tr>
+              <tr><td><code>checking keys in keyring</code>, <code>package integrity</code></td><td>Verifying signatures: the files are what the packager built.</td></tr>
+              <tr><td><code>pre-transaction hooks … snapper</code></td><td>Snapshot before the change (layer 5).</td></tr>
+              <tr><td><code>post-transaction hooks</code></td><td>Refreshing menus and icon caches, then the snapshot after.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Command</th><th>Does</th></tr></thead>
+            <tbody>
+              <tr><td><code>sudo pacman -Syu</code></td><td>Update everything.</td></tr>
+              <tr><td><code>sudo pacman -S name</code></td><td>Install. <code>--needed</code> skips what's already there.</td></tr>
+              <tr><td><code>sudo pacman -Rns name</code></td><td>Remove, plus its leftover dependencies and settings.</td></tr>
+              <tr><td><code>pacman -Ss word</code></td><td>Search the repos.</td></tr>
+              <tr><td><code>pacman -Qi name</code></td><td>Details of an installed package.</td></tr>
+              <tr><td><code>pacman -Qe</code></td><td>Everything you installed on purpose.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><strong>One Arch rule:</strong> never run <code>pacman -Sy name</code> (refresh the list, then install one thing without updating the rest). That "partial upgrade" mixes old and new pieces and can break programs. Use <code>-Syu</code> to update, or <code>-S</code> on its own to install.</div>
+        <p><strong>Beyond pacman:</strong> the <strong>AUR</strong> holds community build recipes that Arch doesn't check, so read them before you install. <strong>Flatpak</strong> installs sandboxed apps from Flathub. Start with pacman and use the others only when a program isn't in the repos.</p>
+        <div class="did">
+          <h3>What we did today</h3>
+          <ul>
+            <li><code>sudo pacman -Syu</code>, then <code>git</code>, <code>github-cli</code>, <code>openssh</code>, <code>tailscale</code>, <code>obsidian</code> and <code>wl-clipboard</code>.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>pacman -Qe</code><button type="button">Copy</button><span class="what">The packages you chose (and the ones CachyOS chose for you).</span></div>
+            <div class="cmd"><code>pacman -Qi obsidian</code><button type="button">Copy</button><span class="what">Version, size, dependencies, and when it was installed.</span></div>
+            <div class="cmd"><code>grep '^\[' /etc/pacman.conf</code><button type="button">Copy</button><span class="what">The repos pacman uses. <code>grep</code> shows only the lines that match a pattern.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section id="desktop" style="--mix:64%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 8</span>
+          <h2>Desktop and apps</h2>
+          <p class="one">Windows, panels, settings, and the apps you use on top of them.</p>
+        </div>
+        <p><strong>Wayland</strong> is the system that lets apps draw windows and receive your keyboard, touchpad and clipboard. <strong>KDE Plasma</strong> is your desktop: the panel, the Start menu, System Settings, and KWin, which draws every window. Wayland replaced the older X11. Some command-line tools need a small helper to reach the Wayland clipboard, which is why gh couldn't copy the code until we installed <code>wl-clipboard</code> (it adds <code>wl-copy</code> and <code>wl-paste</code>).</p>
+        <p><strong>KWallet</strong> is KDE's password wallet. Apps ask it to keep secrets, like gh's GitHub token, instead of writing them to plain files.</p>
+        <ul class="plain">
+          <li><strong>Firefox</strong> with <strong>Bitwarden</strong> (pointed at your own self-hosted server) and <strong>uBlock Origin</strong>. Websites stay in the browser's sandbox.</li>
+          <li><strong>Obsidian</strong> is an Electron app: a web app bundled with its own copy of Chromium. That's the 96 MB <code>electron43</code> package.</li>
+          <li>The rule of thumb: use the browser by default. Install an app when it needs your files, the network, or to run in the background.</li>
+        </ul>
+        <div class="did">
+          <h3>What we did today</h3>
+          <ul>
+            <li>Touchpad: two-finger and natural scrolling in System Settings → Mouse &amp; Touchpad.</li>
+            <li>Firefox: Bitwarden, uBlock Origin, strict tracking protection, HTTPS-only mode.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>echo $XDG_SESSION_TYPE</code><button type="button">Copy</button><span class="what">Should print <code>wayland</code>. <code>$NAME</code> reads a setting called an environment variable.</span></div>
+            <div class="cmd"><code>plasmashell --version</code><button type="button">Copy</button><span class="what">Your KDE Plasma version.</span></div>
+            <div class="cmd"><code>wl-paste</code><button type="button">Copy</button><span class="what">Prints whatever you last copied.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 -->
+      <section id="shell" style="--mix:73%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 9</span>
+          <h2>Terminal and shell</h2>
+          <p class="one">Konsole is the window. fish is the program that understands what you type.</p>
+        </div>
+        <p>The terminal (Konsole) only shows text and passes your keys along. The <strong>shell</strong> (fish) reads your command, finds the program, runs it and shows what it prints. <strong>bash</strong> is the classic shell that most scripts and online guides use. fish is friendlier for typing (grey suggestions, <kbd>→</kbd> to accept), but a few things are written differently, for example <code>set -x NAME value</code> instead of <code>export NAME=value</code>. If a command from a guide fails in fish, type <code>bash</code>, run it there, then <code>exit</code>.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th colspan="2">Anatomy of <code>sudo pacman -S --needed git</code></th></tr></thead>
+            <tbody>
+              <tr><td><code>sudo</code></td><td>Run the rest as the administrator (root).</td></tr>
+              <tr><td><code>pacman</code></td><td>The program.</td></tr>
+              <tr><td><code>-S --needed</code></td><td>Options. They start with <code>-</code> (short) or <code>--</code> (long).</td></tr>
+              <tr><td><code>git</code></td><td>The argument: what to act on.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Symbol</th><th>Meaning</th><th>From today</th></tr></thead>
+            <tbody>
+              <tr><td><code>~</code></td><td>Your home folder, <code>/home/you</code></td><td><code>mkdir -p ~/code</code></td></tr>
+              <tr><td><code>&gt;</code></td><td>Write the output into a file, <strong>replacing</strong> it</td><td>creating <code>~/.ssh/config</code></td></tr>
+              <tr><td><code>&gt;&gt;</code></td><td>Add the output to the <strong>end</strong> of a file</td><td>your key into <code>authorized_keys</code></td></tr>
+              <tr><td><code>|</code></td><td>Pipe: hand the output to the next command</td><td><code>lscpu | head -20</code></td></tr>
+              <tr><td><code>$( )</code></td><td>Run a command and paste its answer in place</td><td>your GitHub id in <code>user.email</code></td></tr>
+              <tr><td><code>'…'</code></td><td>Take the text literally, spaces and all</td><td>the public key in <code>echo</code></td></tr>
+              <tr><td><code>$NAME</code></td><td>The value of an environment variable</td><td><code>$XDG_SESSION_TYPE</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="plain">
+          <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> / <kbd>V</kbd>: copy and paste in the terminal. Plain <kbd>Ctrl</kbd>+<kbd>C</kbd> <strong>stops</strong> the running command.</li>
+          <li><kbd>↑</kbd> brings back earlier commands. <kbd>Tab</kbd> completes names of files and commands.</li>
+          <li><strong>root and sudo:</strong> root is the all-powerful admin account. Your user is in the <code>wheel</code> group, which is allowed to use sudo. sudo asks for <em>your</em> password (nothing shows as you type) and remembers it for a few minutes.</li>
+          <li><strong>Your prompt</strong> <code>~ 22s ❯</code>: the folder you're in, how long the last command took, and "ready".</li>
+          <li><strong>Help:</strong> <code>man ssh</code> opens the manual (<kbd>q</kbd> quits). Most commands also take <code>--help</code>.</li>
+        </ul>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>echo $SHELL</code><button type="button">Copy</button><span class="what">Which shell you log in with.</span></div>
+            <div class="cmd"><code>groups</code><button type="button">Copy</button><span class="what">Your groups. <code>wheel</code> is the one that allows sudo.</span></div>
+            <div class="cmd"><code>pacman -Qe | wc -l</code><button type="button">Copy</button><span class="what">A pipe in action: count the lines, which is the number of packages you installed on purpose.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section id="network" style="--mix:82%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 10</span>
+          <h2>Networks</h2>
+          <p class="one">How the laptop reaches your homelab, at home and away.</p>
+        </div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Road</th><th>When</th><th>How it works</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Home network</strong> (private addresses)</td><td>At home</td><td>Laptop and Proxmox share your router, so the laptop reaches it directly.</td></tr>
+              <tr><td><strong>Tailscale</strong> </td><td>Anywhere</td><td>A private, encrypted network (WireGuard) between only your own devices. Each device gets its own private address and name.</td></tr>
+              <tr><td><strong>Cloudflare Tunnel</strong></td><td>Public sites</td><td>A hostname on your own domain. cloudflared on the Proxmox host connects out to Cloudflare, which passes visitors in. That's how a browser reaches a self-hosted app from outside.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>To Tailscale, CachyOS is a new device, separate from Windows, even though it is the same laptop. A commercial VPN can clash with Tailscale because both change where traffic goes.</p>
+        <div class="did">
+          <h3>What we did today</h3>
+          <ul>
+            <li><code>sudo tailscale up</code>: logged this system into your Tailscale network through the browser.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>ip -brief address</code><button type="button">Copy</button><span class="what">Every network interface: Wi-Fi with its home address, <code>tailscale0</code> with its Tailscale address.</span></div>
+            <div class="cmd"><code>tailscale status</code><button type="button">Copy</button><span class="what">Your devices on Tailscale and whether they're online.</span></div>
+            <div class="cmd"><code>ping -c 3 proxmox</code><button type="button">Copy</button><span class="what">Three "are you there?" messages to Proxmox. <code>-c 3</code> = count.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section id="ssh" style="--mix:91%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 11</span>
+          <h2>SSH keys and trust</h2>
+          <p class="one">How your laptop and a server prove who they are to each other.</p>
+        </div>
+        <p>SSH opens an encrypted connection to another computer and runs commands there. Both sides prove who they are with <strong>key pairs</strong>: a private half that never leaves its owner, and a public half that can be handed out. Anything the private key signs, the public key can check.</p>
+        <div class="trust">
+          <div class="party me">
+            <h4>This laptop</h4>
+            <ul>
+              <li><code>~/.ssh/id_ed25519</code>: your <strong>private</strong> key, locked with your passphrase</li>
+              <li><code>~/.ssh/id_ed25519.pub</code>: your <strong>public</strong> key</li>
+              <li><code>~/.ssh/known_hosts</code>: servers you've accepted</li>
+              <li><code>~/.ssh/config</code>: your settings and shortcuts</li>
+              <li><strong>ssh-agent</strong>: holds the unlocked key until you log out</li>
+            </ul>
+          </div>
+          <div class="party">
+            <h4>Proxmox</h4>
+            <ul>
+              <li><code>/root/.ssh/authorized_keys</code>: public keys allowed in. One line per laptop key.</li>
+              <li>Its own host key fingerprint</li>
+              <li>Refuses passwords, so only keys get in</li>
+            </ul>
+          </div>
+          <div class="party">
+            <h4>GitHub</h4>
+            <ul>
+              <li>Your account's SSH keys: one per system, uploaded by gh</li>
+              <li>Host key fingerprint: GitHub's published one</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="plain">
+          <li><strong>You prove who you are:</strong> the server only lets you in if your public key is on its list.</li>
+          <li><strong>The server proves who it is:</strong> the first time you connect, your laptop shows the server's fingerprint and remembers it in <code>known_hosts</code>. If it ever changes, ssh refuses and warns you, because someone may be pretending to be your server. We compared both fingerprints today, and both matched.</li>
+          <li><strong>"Permission denied (publickey)"</strong> from <code>ssh-copy-id</code> was Proxmox refusing passwords. That's good security, and why we added the key through the Proxmox web shell instead.</li>
+          <li><strong>The agent</strong> keeps you from typing the passphrase every time. Apps find it through <code>SSH_AUTH_SOCK</code>, which points to <code>/run/user/1000/ssh-agent.socket</code>.</li>
+          <li><strong>Your config:</strong> <code>AddKeysToAgent yes</code> hands the key to the agent the first time you use it. <code>Host proxmox</code> turns <code>ssh proxmox</code> into a shortcut for <code>root@your-server</code>.</li>
+        </ul>
+        <div class="note"><strong>Only the .pub file is ever shared.</strong> ssh also refuses to use a private key that other users could read. That's why it's stored as <code>-rw-------</code>: you can read and write it, nobody else can.</div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>ssh-add -l</code><button type="button">Copy</button><span class="what">Keys the agent is holding right now (empty until your first ssh after login).</span></div>
+            <div class="cmd"><code>ls -l ~/.ssh</code><button type="button">Copy</button><span class="what">Your SSH files and who may read them. <code>-l</code> = long listing with permissions.</span></div>
+            <div class="cmd"><code>cat ~/.ssh/config</code><button type="button">Copy</button><span class="what">The settings file we wrote with <code>printf</code>.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section id="git" style="--mix:100%">
+        <div class="layer-head">
+          <span class="eyebrow">Layer 12</span>
+          <h2>Git and GitHub</h2>
+          <p class="one">Version history for your files, synced through GitHub over SSH.</p>
+        </div>
+        <p><strong>git</strong> keeps the full history of a folder, called a <strong>repository</strong>. Each <strong>commit</strong> is a saved set of changes with a message, an author name and email, and a time. <strong>GitHub</strong> keeps a copy online so other computers and people can sync.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Command</th><th>Does</th></tr></thead>
+            <tbody>
+              <tr><td><code>git clone</code></td><td>Download a repo with its whole history.</td></tr>
+              <tr><td><code>git pull</code></td><td>Get new commits from GitHub.</td></tr>
+              <tr><td><code>git commit</code></td><td>Save your changes as a commit, on this laptop only.</td></tr>
+              <tr><td><code>git push</code></td><td>Send your commits to GitHub.</td></tr>
+              <tr><td><code>git status</code></td><td>What changed since the last commit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>gh</strong> is GitHub's own command-line tool. <code>gh auth login</code> logged you in (its token sits in KWallet), uploaded your public key, and told git to use SSH for github.com. From then on git reaches GitHub with the same key and agent from layer 11.</p>
+        <div class="did">
+          <h3>What we did today</h3>
+          <ul>
+            <li><code>gh auth login</code>, then <code>ssh -T git@github.com</code> to test.</li>
+            <li>Cloned my repos. Set your commit name, and GitHub's private <em>noreply</em> address as your commit email, so your real email stays out of the history.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Look around</h3>
+          <div class="cmds">
+            <div class="cmd"><code>gh auth status</code><button type="button">Copy</button><span class="what">Who you're logged in as, and where the token is stored (it should say keyring).</span></div>
+            <div class="cmd"><code>git config --global --list</code><button type="button">Copy</button><span class="what">Your git settings, including name and email.</span></div>
+            <div class="cmd"><code>git -C ~/code/my-repo log --oneline -5</code><button type="button">Copy</button><span class="what">The last 5 commits. <code>-C folder</code> = run git as if you were in that folder.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>Written during the install on 28 Oct 2026. Commands under "Look around" only read; the ones under "What we did today" changed something and are listed so you can recognize them.</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('.cmd button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.parentElement.querySelector('code');
+      var text = code.textContent;
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selected';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+      } catch (e) { fallback(); }
+    });
+  });
+  var links = {};
+  document.querySelectorAll('nav.stack a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && links[e.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('on'); });
+          links[e.target.id].classList.add('on');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+})();
+</script>

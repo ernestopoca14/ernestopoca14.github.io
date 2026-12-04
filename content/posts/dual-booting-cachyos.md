@@ -85,6 +85,8 @@ My first boot sat **3 min 33 s in the firmware** (`systemd-analyze`). It was a o
 ![fastfetch and systemd-analyze in the terminal](images/dual-boot-cachyos/systemd-analyze.png)
 *A normal boot: 4.7 s in firmware, 21 s from power to desktop.*
 
+**[Open the interactive "CachyOS, Layer by Layer" page](/static/learn/cachyos-layer-by-layer.html)**
+
 ## Setting it up
 
 - **Tailscale** to reach my homelab from anywhere.
