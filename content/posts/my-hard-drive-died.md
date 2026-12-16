@@ -20,11 +20,15 @@ The HDD stored files on spinning platters. The SSD held them on memory chips. Th
 
 Then the big one failed. This is what the console looked like.
 
-<pre class="terminal" aria-label="Recreated Linux startup messages"><strong>[ TIME ]</strong> Timed out waiting for the data disk.
-<strong>[DEPEND]</strong> Dependency failed for /mnt/data.
-<strong>[DEPEND]</strong> Dependency failed for Local File Systems.
+<pre class="terminal" aria-label="Recreated Linux console in emergency mode">[  <span class="t-ok">OK</span>  ] Started Proxmox VE firewall.
+[ <span class="t-err">TIME</span> ] Timed out waiting for device /dev/disk/by-uuid/xxxxxxxx-xxxx.
+[<span class="t-warn">DEPEND</span>] Dependency failed for /mnt/data.
+[<span class="t-warn">DEPEND</span>] Dependency failed for Local File Systems.
+[  <span class="t-ok">OK</span>  ] Reached target Rescue Mode.
 
-You are in emergency mode.</pre>
+You are in emergency mode. After logging in, type "journalctl -xb" to view system logs, "systemctl reboot" to reboot, "systemctl default" or "exit" to boot into default mode.
+Give root password for maintenance
+(or press Control-D to continue): <span class="t-cursor"> </span></pre>
 
 _Recreated and shortened from the console. The clue is the line that mentions `/mnt/data`._
 
