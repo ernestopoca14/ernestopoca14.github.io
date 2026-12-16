@@ -3,8 +3,6 @@ title: Ernesto's notes
 date: 2026-10-30
 ---
 
-Hi, I'm Ernesto, a mechatronics engineer with a strong interest in computer science, cybersecurity and software engineering.
+# Things I build, break and figure out.
 
-I use this blog to document what I learn and how I progress in the topics I'm interested in or want to upskill in.
-
-**Browse:** [Timeline](posts/) · [Topics](topics)
+I’m Ernesto, a mechatronics engineer. These are my notes from the workbench, the Linux terminal and a home server that occasionally makes me fetch a keyboard.
