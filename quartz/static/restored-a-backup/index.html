@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restore test bench: what can the copy touch?</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f2ea;
+        --ink: #2e2b27;
+        --muted: #6f6555;
+        --line: #b9a98f;
+        --accent: #944123;
+        --good: #2f7d55;
+        --bad: #b3261e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #13231a;
+          --ink: #e3efe6;
+          --muted: #93a89a;
+          --line: #3e5848;
+          --accent: #29b3e3;
+          --good: #4fc98a;
+          --bad: #ff6b5e;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 12px 14px;
+      }
+      h1 {
+        font-size: 19px;
+        margin: 0 0 4px;
+      }
+      p {
+        margin: 4px 0;
+      }
+      .hint,
+      .note {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      fieldset {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        margin: 8px 0;
+        padding: 4px 10px 6px;
+      }
+      label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 3px 0;
+        cursor: pointer;
+      }
+      input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: var(--accent);
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 5px 14px;
+        cursor: pointer;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+      svg text {
+        fill: var(--ink);
+        font-size: 14px;
+        text-anchor: middle;
+      }
+      .box {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1.5;
+      }
+      .link {
+        fill: none;
+        stroke: var(--bad);
+        stroke-width: 3;
+      }
+      .link.cut {
+        stroke: var(--line);
+        stroke-width: 2;
+        stroke-dasharray: 5 5;
+      }
+      .meter {
+        margin: 6px 0;
+      }
+      .meter b {
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        display: grid;
+        grid-template-columns: repeat(var(--n), 1fr);
+        gap: 3px;
+        margin-top: 3px;
+      }
+      .track i {
+        height: 10px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+      }
+      #risk i.on {
+        background: var(--bad);
+        border-color: var(--bad);
+      }
+      #broken i.on {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      ul {
+        margin: 6px 0;
+        padding-left: 18px;
+        min-height: 4.4em;
+      }
+      #verdict {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>What can the restored copy touch?</h1>
+      <p class="hint">
+        Untick a box to leave that thing attached to the copy. Watch what it can reach, and what
+        starts working.
+      </p>
+
+      <fieldset>
+        <legend>Before the first start of the copy</legend>
+        <label><input type="checkbox" id="net" checked /> Unplug the network cable</label>
+        <label><input type="checkbox" id="disk" checked /> Remove the shared data disk</label>
+        <label><input type="checkbox" id="gpu" checked /> Remove the graphics chip</label>
+      </fieldset>
+
+      <svg viewBox="0 0 340 132" role="img" aria-labelledby="scene-text">
+        <title id="scene-text"></title>
+        <path class="link" id="l-net" d="M170 46 L58 90" />
+        <path class="link" id="l-disk" d="M170 46 V90" />
+        <path class="link" id="l-gpu" d="M170 46 L282 90" />
+        <rect class="box" x="110" y="6" width="120" height="40" rx="8" />
+        <text x="170" y="31">Test copy</text>
+        <rect class="box" x="6" y="90" width="104" height="36" rx="8" />
+        <text x="58" y="113">Network</text>
+        <rect class="box" x="118" y="90" width="104" height="36" rx="8" />
+        <text x="170" y="113">Data disk</text>
+        <rect class="box" x="230" y="90" width="104" height="36" rx="8" />
+        <text x="282" y="113">Graphics</text>
+      </svg>
+
+      <div class="meter" id="risk">
+        Ways the copy can act on real things: <b></b>
+        <div class="track" style="--n: 2" aria-hidden="true"><i></i><i></i></div>
+      </div>
+      <div class="meter" id="broken">
+        Apps that can't work in the copy: <b></b>
+        <div class="track" style="--n: 3" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+
+      <p id="verdict" aria-live="polite"></p>
+      <ul id="details"></ul>
+      <p><button type="button" id="reset">Reset</button></p>
+      <p class="note">
+        Measured: only the all-ticked setup (my real test). The other combinations are what I expect
+        would happen; I did not run them.
+      </p>
+    </main>
+    <script>
+      const inputs = ["net", "disk", "gpu"].map((id) => document.getElementById(id))
+
+      // true = that thing is cut off from the copy
+      function sample(cut) {
+        const risks = []
+        if (!cut.net) risks.push("It can read my email and send messages as the real server.")
+        if (!cut.disk) risks.push("It can write to the same data disk as the real server.")
+        const broken = []
+        if (cut.net) broken.push("VPN app: needs the internet.")
+        if (cut.disk) broken.push("Photo app: needs the data disk.")
+        if (cut.gpu) broken.push("Media server: needs the graphics chip.")
+        const verdict = risks.length
+          ? "Not safe: the test can change real things."
+          : broken.length
+            ? "Safe to test. The failures are expected."
+            : "Safe to test, and nothing is expected to fail."
+        return { risks, broken, verdict }
+      }
+
+      function render() {
+        const cut = Object.fromEntries(inputs.map((i) => [i.id, i.checked]))
+        const s = sample(cut)
+        for (const [id, list] of [
+          ["risk", s.risks],
+          ["broken", s.broken],
+        ]) {
+          const el = document.getElementById(id)
+          el.querySelector("b").textContent = list.length + " of " + el.querySelectorAll("i").length
+          el.querySelectorAll("i").forEach((bar, n) => bar.classList.toggle("on", n < list.length))
+        }
+        for (const i of inputs)
+          document.getElementById("l-" + i.id).classList.toggle("cut", i.checked)
+        document.getElementById("scene-text").textContent = inputs
+          .map(
+            (i, n) =>
+              ["Network", "Data disk", "Graphics chip"][n] + (i.checked ? " cut off" : " attached"),
+          )
+          .join(", ")
+        document.getElementById("verdict").textContent = s.verdict
+        document.getElementById("details").replaceChildren(
+          ...[...s.risks, ...s.broken].map((text) => {
+            const li = document.createElement("li")
+            li.textContent = text
+            return li
+          }),
+        )
+      }
+
+      inputs.forEach((i) => i.addEventListener("change", render))
+      document.getElementById("reset").addEventListener("click", () => {
+        inputs.forEach((i) => {
+          i.checked = true
+        })
+        render()
+      })
+      render()
+    </script>
+  </body>
+</html>
