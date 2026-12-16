@@ -1,6 +1,6 @@
 # ernestopoca14.github.io
 
-My notes on Linux, my homelab and security, published at <https://ernestopoca14.github.io>.
+My notes on Linux, my homelab and security, published at <https://blog.netohomelab.com> (old address <https://ernestopoca14.github.io> redirects).
 
 Built with [Quartz](https://quartz.jzhao.xyz) v5 (MIT). Posts live in `content/`. Every push to `main` builds the site and deploys it to GitHub Pages (`.github/workflows/deploy.yml`).
 

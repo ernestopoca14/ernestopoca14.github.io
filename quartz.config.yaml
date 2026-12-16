@@ -7,7 +7,7 @@ configuration:
   # No analytics: no third-party tracking of readers.
   analytics: null
   locale: en-US
-  baseUrl: ernestopoca14.github.io
+  baseUrl: blog.netohomelab.com
   ignorePatterns:
     - private
     - Private
