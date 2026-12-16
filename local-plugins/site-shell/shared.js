@@ -86,6 +86,26 @@ export const fmtDate = (d) =>
     : ""
 
 const ILL = {
+  drive: [
+    ['rect x="54" y="8" width="132" height="40" rx="8"', "a"],
+    ['path d="M71 27h43m30 0h9m7 0h8M120 48v24H61v18m59-18h59v18"', "k"],
+    ['rect x="12" y="90" width="98" height="60" rx="10"', "b"],
+    ['rect x="130" y="90" width="98" height="60" rx="10"', "a"],
+    ['path d="M12 130h98m20 0h98M24 140h10m108 0h10M47 109l10 9 17-18m95 1 19 18m0-18-19 18"', "k"],
+  ],
+  tablet: [
+    ['path d="M90 104l-19 41h98l-20-41z"', "a"],
+    ['rect x="24" y="10" width="192" height="112" rx="11"', "b"],
+    ['rect x="36" y="21" width="163" height="90" rx="4"', "a"],
+    ['path d="M52 38h49m-49 13h68M52 64h24M16 145h208"', "k"],
+    ['circle cx="207" cy="67" r="2"', "k"],
+  ],
+  report: [
+    ['rect x="57" y="6" width="110" height="148" rx="15"', "b"],
+    ['path d="M92 16h38M102 144h21"', "k"],
+    ['path d="M81 34h113v74h-74l-18 17v-17H81z"', "a"],
+    ['path d="M98 50h51M98 65h76M98 80h62M98 94h37"', "k"],
+  ],
   nozzle: [
     ['rect x="98" y="8" width="44" height="30" rx="3"', "b"],
     ['path d="M98 16h44M98 23h44M98 30h44"', "t"],
