@@ -31,6 +31,8 @@ jobs:
         run: npx quartz plugin restore
       - name: Build Quartz
         run: npx quartz build
+      - name: Assemble the interactive homepage
+        run: node workbench/build.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

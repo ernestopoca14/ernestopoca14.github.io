@@ -2,7 +2,8 @@
 configuration:
   pageTitle: Ernesto's notes
   pageTitleSuffix: ""
-  enableSPA: true
+  # Load the standalone workbench and its scripts when returning from a post.
+  enableSPA: false
   enablePopovers: true
   # No analytics: no third-party tracking of readers.
   analytics: null
