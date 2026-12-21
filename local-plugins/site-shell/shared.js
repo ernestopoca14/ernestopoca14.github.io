@@ -1,16 +1,16 @@
 // Shared data and helpers for the Workspace / Notebook design: areas, drawings, posts.
 // The drawings are small inline SVGs, recoloured by CSS through --i-ink, --i-a, --i-b, --i-p.
 
-// Areas follow content/topics.md: the first part of a tag like "homelab/backups".
+// Areas follow content/topics.md (renamed 2026-12-20 to match my vault areas): the first part of a tag like "homelab/backups".
 export const AREAS = [
-  ["computing", "Computing"],
-  ["security", "Security"],
-  ["engineering", "Engineering & Making"],
   ["homelab", "Homelab"],
+  ["making", "Making"],
+  ["security", "Security"],
+  ["learning", "Learning library"],
 ]
 export const AREA_NAME = Object.fromEntries(AREAS)
-const TYPES = { "type/project": "Project", "type/learning": "Learning", "type/til": "Tip" }
-export const TYPE_NAMES = ["Project", "Learning", "Tip"]
+const TYPES = { "type/project": "Project", "type/learning": "Learning", "type/til": "Short tip" }
+export const TYPE_NAMES = ["Project", "Learning", "Short tip"]
 
 export const topicName = (t) =>
   t === "cad" ? "CAD" : t.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
@@ -21,17 +21,18 @@ const DRAWING_BY_TAG = [
   ["homelab/automation", "bulb"],
   ["homelab/backups", "rack"],
   ["homelab/networking", "rack"],
-  ["computing/networking", "rack"],
-  ["engineering/making", "nozzle"],
-  ["engineering/cad", "card"],
-  ["engineering/electronics", "meter"],
-  ["computing/computer-science", "meter"],
-  ["computing/linux", "terminal"],
+  ["learning/networking", "rack"],
+  ["making/3d-printing", "nozzle"],
+  ["making/hand-tools", "tiles"],
+  ["making/cad", "card"],
+  ["learning/electronics", "meter"],
+  ["learning/computer-science", "meter"],
+  ["learning/linux", "terminal"],
 ]
 export const AREA_DRAWINGS = {
-  computing: ["terminal", "meter", "rack"],
+  learning: ["terminal", "meter", "rack"],
   security: ["lock", "terminal", "rack"],
-  engineering: ["nozzle", "card", "tiles"],
+  making: ["nozzle", "card", "tiles"],
   homelab: ["rack", "bulb", "terminal"],
 }
 export const HOME_DRAWINGS = ["nozzle", "terminal", "rack", "lock", "meter"]
@@ -57,7 +58,7 @@ export function postInfo(f) {
     description: f.description ?? f.frontmatter?.description ?? "",
     tags: tags.filter((t) => !t.startsWith("type/")),
     type: TYPES[tags.find((t) => TYPES[t])] ?? "Project",
-    area: areaTag ? areaTag.split("/")[0] : "computing",
+    area: areaTag ? areaTag.split("/")[0] : "learning",
     drawing: (DRAWING_BY_TAG.find(([t]) => tags.includes(t)) ?? [, "tiles"])[1],
     date: date ? new Date(date) : null,
     minutes: Math.max(1, Math.ceil(words / 200)),

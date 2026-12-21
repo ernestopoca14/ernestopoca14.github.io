@@ -18,7 +18,7 @@ const Cover = ({ fileData }) => {
       class: "mini-art",
       "aria-hidden": "true",
       dangerouslySetInnerHTML: {
-        __html: ill(post.slug === "posts/my-hard-drive-died" ? "drive" : post.drawing),
+        __html: ill(post.slug === "posts/failed-drive-backups" ? "drive" : post.drawing),
       },
     }),
   )

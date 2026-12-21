@@ -72,7 +72,7 @@ if (location.hostname.startsWith("blog.")) {
   library.href = "https://lib." + location.hostname.slice(5) + "/"
 }
 const nodes = [...document.querySelectorAll(".map button")]
-const slugs = ["3d-printing", "homelab", "automation", "hand-tools", "linux"]
+const slugs = ["homelab", "making", "security", "learning", "tips"]
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 let previous = null
 function enter(btn, box) {
