@@ -1,7 +1,7 @@
 ---
 title: "A network card that froze my whole server"
 date: 2026-11-16
-tags: [type/til, homelab/networking, computing/linux]
+tags: [type/til, homelab/networking, learning/linux]
 description: My home server vanished from the network for 40 minutes while still running; the fix was one ethtool line.
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Three AI-driven CAD tools and two slicers, one calibration card"
 date: 2026-11-19
-tags: [type/project, engineering/making, engineering/cad]
+tags: [type/project, making/3d-printing, making/cad]
 description: "I printed one fit-test card to learn how my Prusa MINI+ really prints holes, nuts and pins, and used it to compare three CAD tools and two slicers."
 ---
 
