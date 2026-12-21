@@ -863,3 +863,8 @@ body.inside header a:hover {
     grid-column: 2 / span 2;
   }
 }
+
+/* Inside one area, show only that area; the way to another is "All areas" (2026-12-20) */
+body.in-area .work aside {
+  display: none;
+}

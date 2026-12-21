@@ -169,6 +169,7 @@ function show() {
   const rect = animate && btn.querySelector("svg").getBoundingClientRect()
   document.body.classList.toggle("articleMode", reading)
   document.body.classList.toggle("inside", inside)
+  document.body.classList.toggle("in-area", !!btn) // inside one area: no tabs for the others, "All areas" goes back
   window.scrollTo(0, 0)
   if (inside) {
     const title = btn ? btn.textContent.trim() : "All projects"
