@@ -1,7 +1,7 @@
 ---
 title: "3D Printing Calibration: Ten tiles and a card"
 date: 2026-11-25
-tags: [type/project, engineering/making]
+tags: [type/project, making/3d-printing]
 description: "Ten small test tiles and one design card, one setting at a time: what I printed, what I saw, and the rules I kept."
 ---
 

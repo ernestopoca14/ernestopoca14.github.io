@@ -18,24 +18,40 @@
     </header>
     <main class="A">
       <section class="sky">
-        <div class="map">
-          <svg viewBox="0 0 600 400" preserveAspectRatio="none" width="100%" height="100%">
-            <g fill="none" stroke="#778299" stroke-dasharray="3 6">
-              <path
-                d="M144 80Q230 68 300 184T456 88M90 256Q190 277 300 184T498 264M282 320Q386 286 300 184"
-              />
-              <ellipse
-                cx="293"
-                cy="198"
-                rx="232"
-                ry="135"
-                transform="rotate(-12 293 198)"
-                opacity=".45"
-              />
-            </g>
-          </svg>
+        <div class="top">
           <div class="word" role="heading" aria-level="1">Ernesto’s<br /><em>notes.</em></div>
-          <button style="left: 24%; top: 20%; --c: #fcaa66" data-id="1">
+          <p class="intro">
+            <strong>I’m Ernesto, a mechatronics engineer.</strong
+            ><span
+              >These are my notes from the workbench, the Linux terminal and a home server that
+              occasionally makes me fetch a keyboard.</span
+            >
+          </p>
+        </div>
+        <div class="map">
+          <button style="--c: #a5e8ff">
+            <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
+              <g>
+                <g class="fl">
+                  <rect x="54" y="8" width="132" height="40" rx="8" class="a" />
+                  <rect x="12" y="90" width="98" height="60" rx="10" class="b" />
+                  <rect x="130" y="90" width="98" height="60" rx="10" class="a" />
+                </g>
+                <g class="ol">
+                  <rect x="54" y="8" width="132" height="40" rx="8" class="k" />
+                  <path d="M71 27h43m30 0h9m7 0h8M120 48v24H61v18m59-18h59v18" class="k" />
+                  <rect x="12" y="90" width="98" height="60" rx="10" class="k" />
+                  <rect x="130" y="90" width="98" height="60" rx="10" class="k" />
+                  <path
+                    d="M12 130h98m20 0h98M24 140h10m108 0h10M47 109l10 9 17-18m95 1 19 18m0-18-19 18"
+                    class="k"
+                  />
+                </g>
+              </g>
+            </svg>
+            Homelab
+          </button>
+          <button style="--c: #fcaa66">
             <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
               <g>
                 <g class="fl">
@@ -99,29 +115,54 @@
                     class="t"
                   />
                 </g>
-              </g></svg
-            >3D printing</button
-          ><button style="left: 76%; top: 22%; --c: #a5e8ff" data-id="0">
+              </g>
+            </svg>
+            Making
+          </button>
+          <button style="--c: #ff908d">
             <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
               <g>
                 <g class="fl">
-                  <rect x="54" y="8" width="132" height="40" rx="8" class="a" />
-                  <rect x="12" y="90" width="98" height="60" rx="10" class="b" />
-                  <rect x="130" y="90" width="98" height="60" rx="10" class="a" />
+                  <rect x="80" y="70" width="80" height="72" rx="10" class="a" />
+                  <circle cx="120" cy="100" r="9" class="b" />
                 </g>
                 <g class="ol">
-                  <rect x="54" y="8" width="132" height="40" rx="8" class="k" />
-                  <path d="M71 27h43m30 0h9m7 0h8M120 48v24H61v18m59-18h59v18" class="k" />
-                  <rect x="12" y="90" width="98" height="60" rx="10" class="k" />
-                  <rect x="130" y="90" width="98" height="60" rx="10" class="k" />
-                  <path
-                    d="M12 130h98m20 0h98M24 140h10m108 0h10M47 109l10 9 17-18m95 1 19 18m0-18-19 18"
-                    class="k"
-                  />
+                  <path d="M96 70V50a24 24 0 0 1 48 0v20" class="k" />
+                  <rect x="80" y="70" width="80" height="72" rx="10" class="k" />
+                  <circle cx="120" cy="100" r="9" class="k" />
+                  <path d="M120 109v15" class="k" />
+                  <path d="M90 132h60" class="t" />
+                  <path d="M176 44l9-8M180 60h12M64 44l-9-8M60 60H48" class="t" />
                 </g>
-              </g></svg
-            >Homelab</button
-          ><button style="left: 15%; top: 64%; --c: #cbabff" data-id="4">
+              </g>
+            </svg>
+            Security
+          </button>
+          <button style="--c: #c2ef88">
+            <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
+              <g>
+                <g class="fl">
+                  <rect x="26" y="20" width="188" height="120" rx="9" class="b" />
+                  <circle cx="40" cy="30" r="3.5" class="a" />
+                </g>
+                <g class="ol">
+                  <rect x="26" y="20" width="188" height="120" rx="9" class="k" />
+                  <path d="M26 40h188" class="k" />
+                  <circle cx="40" cy="30" r="3.5" class="k" />
+                  <circle cx="52" cy="30" r="3.5" class="k" />
+                  <circle cx="64" cy="30" r="3.5" class="k" />
+                  <path d="M42 57l8 6-8 6" class="k" />
+                  <path d="M58 63h64" class="k" />
+                  <path d="M130 63h30" class="s" />
+                  <path d="M42 80h110M42 91h86M42 102h128" class="t" />
+                  <path d="M42 115l8 6-8 6" class="k" />
+                  <rect class="blink" x="58" y="114" width="10" height="14" rx="1.5" class="A" />
+                </g>
+              </g>
+            </svg>
+            Learning library
+          </button>
+          <button style="--c: #cbabff">
             <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
               <g>
                 <g class="fl">
@@ -144,74 +185,12 @@
                   <circle cx="167" cy="57" r="3" class="A" />
                   <path d="M64 52h-14M72 26l-10-8M72 78l-10 8" class="t" />
                 </g>
-              </g></svg
-            >Automation</button
-          ><button style="left: 47%; top: 80%; --c: #ff908d" data-id="9">
-            <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
-              <g>
-                <g class="fl">
-                  <path d="M111 64L114 16q6-8 12 0l3 48z" class="b" />
-                  <path d="M111 70C103 98 91 124 79 150l15 6c12-26 23-52 28-84z" class="a" />
-                  <path d="M129 70c8 28 20 54 32 80l-15 6c-12-26-23-52-28-84z" class="a" />
-                  <circle cx="120" cy="66" r="7" class="p" />
-                  <circle cx="198" cy="112" r="20" class="b" />
-                  <circle cx="198" cy="112" r="7" class="p" />
-                </g>
-                <g class="ol">
-                  <path d="M111 64L114 16q6-8 12 0l3 48z" class="k" />
-                  <path d="M120 14v44" class="t" />
-                  <path d="M114 30h12M114.6 40h10.8M115.2 50h9.6" class="t" />
-                  <path d="M111 70C103 98 91 124 79 150l15 6c12-26 23-52 28-84z" class="k" />
-                  <path d="M129 70c8 28 20 54 32 80l-15 6c-12-26-23-52-28-84z" class="k" />
-                  <circle cx="120" cy="66" r="7" class="k" />
-                  <circle cx="120" cy="66" r="2" class="A" />
-                  <path
-                    d="M107.5 78.5l12 5M104.4 86.7l12 5M101.3 94.9l12 5M98.3 103.1l12 5M95.2 111.3l12 5M92.1 119.5l12 5M89.0 127.7l12 5M86.0 135.9l12 5M82.9 144.1l12 5"
-                    class="k"
-                  />
-                  <path
-                    d="M120.5 83.5l12 -5M123.6 91.7l12 -5M126.7 99.9l12 -5M129.7 108.1l12 -5M132.8 116.3l12 -5M135.9 124.5l12 -5M138.9 132.7l12 -5M142.0 140.9l12 -5M145.1 149.1l12 -5"
-                    class="k"
-                  />
-                  <circle cx="198" cy="112" r="20" class="k" />
-                  <circle cx="198" cy="112" r="7" class="k" />
-                  <path d="M188 98a18 18 0 0 1 24 4M184 120a18 18 0 0 0 26 6" class="s" />
-                  <path d="M180 122c-8 10-14 20-24 26" class="s" />
-                </g>
-              </g></svg
-            >Hand tools</button
-          ><button style="left: 83%; top: 66%; --c: #c2ef88" data-id="10">
-            <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
-              <g>
-                <g class="fl">
-                  <rect x="26" y="20" width="188" height="120" rx="9" class="b" />
-                  <circle cx="40" cy="30" r="3.5" class="a" />
-                </g>
-                <g class="ol">
-                  <rect x="26" y="20" width="188" height="120" rx="9" class="k" />
-                  <path d="M26 40h188" class="k" />
-                  <circle cx="40" cy="30" r="3.5" class="k" />
-                  <circle cx="52" cy="30" r="3.5" class="k" />
-                  <circle cx="64" cy="30" r="3.5" class="k" />
-                  <path d="M42 57l8 6-8 6" class="k" />
-                  <path d="M58 63h64" class="k" />
-                  <path d="M130 63h30" class="s" />
-                  <path d="M42 80h110M42 91h86M42 102h128" class="t" />
-                  <path d="M42 115l8 6-8 6" class="k" />
-                  <rect class="blink" x="58" y="114" width="10" height="14" rx="1.5" class="A" />
-                </g>
-              </g></svg
-            >Linux
+              </g>
+            </svg>
+            Short tips
           </button>
         </div>
         <div class="prompt">Choose a sketch to explore</div>
-        <p class="intro">
-          <strong>I’m Ernesto, a mechatronics engineer.</strong
-          ><span
-            >These are my notes from the workbench, the Linux terminal and a home server that
-            occasionally makes me fetch a keyboard.</span
-          >
-        </p>
       </section>
     </main>
     <main class="B" id="directory">
@@ -226,17 +205,17 @@
         </div>
         <div class="catalog">
           <aside>
-            <button data-tag="All projects">All projects <small>11</small></button
-            ><button data-tag="3D printing">3D printing <small>3</small></button
+            <button data-tag="All projects">All projects <small>12</small></button
             ><button data-tag="Homelab">Homelab <small>3</small></button
-            ><button data-tag="Automation">Automation <small>3</small></button
-            ><button data-tag="Hand tools">Hand tools <small>1</small></button
-            ><button data-tag="Linux">Linux <small>1</small></button>
+            ><button data-tag="Making">Making <small>4</small></button
+            ><button data-tag="Security">Security <small>1</small></button
+            ><button data-tag="Learning library">Learning library <small>3</small></button
+            ><button data-tag="Short tips">Short tips <small>1</small></button>
           </aside>
           <div>
             <div class="grid">
               <article data-tag="Homelab">
-                <a href="./posts/my-hard-drive-died" target="_blank" rel="noopener"
+                <a href="./posts/failed-drive-backups" target="_blank" rel="noopener"
                   ><figure>
                     <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
                       <g>
@@ -258,10 +237,11 @@
                       </g>
                     </svg>
                   </figure>
-                  <small>Homelab</small><strong>Why one failed drive stopped my server</strong></a
+                  <small>Homelab</small
+                  ><strong>A failed drive taught me to take backups seriously</strong></a
                 >
               </article>
-              <article data-tag="3D printing">
+              <article data-tag="Making">
                 <a href="#experiment"
                   ><figure>
                     <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
@@ -333,10 +313,10 @@
                       </g>
                     </svg>
                   </figure>
-                  <small>3D printing</small><strong>Ten tiles and a calibration card</strong></a
+                  <small>Making</small><strong>Ten tiles and a calibration card</strong></a
                 >
               </article>
-              <article data-tag="Hand tools">
+              <article data-tag="Making">
                 <a href="./posts/microcord-pliers-handles" target="_blank" rel="noopener"
                   ><figure>
                     <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
@@ -379,10 +359,10 @@
                       </g>
                     </svg>
                   </figure>
-                  <small>Tools</small><strong>Microcord handles for mini pliers</strong></a
+                  <small>Making</small><strong>Microcord handles for mini pliers</strong></a
                 >
               </article>
-              <article data-tag="Automation">
+              <article data-tag="Homelab">
                 <a href="./posts/bedroom-home-assistant" target="_blank" rel="noopener"
                   ><figure>
                     <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
@@ -410,10 +390,10 @@
                       </g>
                     </svg>
                   </figure>
-                  <small>Automation</small><strong>My bedroom on Home Assistant</strong></a
+                  <small>Homelab</small><strong>My bedroom on Home Assistant</strong></a
                 >
               </article>
-              <article data-tag="Linux">
+              <article data-tag="Learning library">
                 <a href="./posts/dual-booting-cachyos" target="_blank" rel="noopener"
                   ><figure>
                     <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
@@ -446,10 +426,33 @@
                       </g>
                     </svg>
                   </figure>
-                  <small>Linux</small><strong>Dual-booting CachyOS</strong></a
+                  <small>Learning library</small><strong>Dual-booting CachyOS</strong></a
                 >
               </article>
-              <article data-tag="3D printing">
+              <article data-tag="Security">
+                <a href="./posts/securing-homelab-week" target="_blank" rel="noopener"
+                  ><figure>
+                    <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
+                      <g>
+                        <g class="fl">
+                          <rect x="80" y="70" width="80" height="72" rx="10" class="a" />
+                          <circle cx="120" cy="100" r="9" class="b" />
+                        </g>
+                        <g class="ol">
+                          <path d="M96 70V50a24 24 0 0 1 48 0v20" class="k" />
+                          <rect x="80" y="70" width="80" height="72" rx="10" class="k" />
+                          <circle cx="120" cy="100" r="9" class="k" />
+                          <path d="M120 109v15" class="k" />
+                          <path d="M90 132h60" class="t" />
+                          <path d="M176 44l9-8M180 60h12M64 44l-9-8M60 60H48" class="t" />
+                        </g>
+                      </g>
+                    </svg>
+                  </figure>
+                  <small>Security</small><strong>Securing my homelab in a week</strong></a
+                >
+              </article>
+              <article data-tag="Making">
                 <a href="./posts/ipad-second-monitor-stand" target="_blank" rel="noopener"
                   ><figure>
                     <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
@@ -469,10 +472,46 @@
                       </g>
                     </svg>
                   </figure>
-                  <small>3D printing</small><strong>A printed stand for my iPad</strong></a
+                  <small>Making</small><strong>A printed stand for my iPad</strong></a
                 >
               </article>
-              <article data-tag="3D printing">
+              <article data-tag="Learning library">
+                <a href="./posts/from-volts-to-linux" target="_blank" rel="noopener"
+                  ><figure>
+                    <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
+                      <g>
+                        <g class="fl">
+                          <rect x="26" y="20" width="188" height="120" rx="9" class="b" />
+                          <circle cx="40" cy="30" r="3.5" class="a" />
+                        </g>
+                        <g class="ol">
+                          <rect x="26" y="20" width="188" height="120" rx="9" class="k" />
+                          <path d="M26 40h188" class="k" />
+                          <circle cx="40" cy="30" r="3.5" class="k" />
+                          <circle cx="52" cy="30" r="3.5" class="k" />
+                          <circle cx="64" cy="30" r="3.5" class="k" />
+                          <path d="M42 57l8 6-8 6" class="k" />
+                          <path d="M58 63h64" class="k" />
+                          <path d="M130 63h30" class="s" />
+                          <path d="M42 80h110M42 91h86M42 102h128" class="t" />
+                          <path d="M42 115l8 6-8 6" class="k" />
+                          <rect
+                            class="blink"
+                            x="58"
+                            y="114"
+                            width="10"
+                            height="14"
+                            rx="1.5"
+                            class="A"
+                          />
+                        </g>
+                      </g>
+                    </svg>
+                  </figure>
+                  <small>Learning library</small><strong>From Volts to Linux</strong></a
+                >
+              </article>
+              <article data-tag="Making">
                 <a href="./posts/fit-card-calibration" target="_blank" rel="noopener"
                   ><figure>
                     <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
@@ -505,49 +544,42 @@
                       </g>
                     </svg>
                   </figure>
-                  <small>3D printing</small
-                  ><strong>Three CAD tools, two slicers, one card</strong></a
+                  <small>Making</small><strong>Three CAD tools, two slicers, one card</strong></a
                 >
               </article>
-              <article data-tag="Automation">
-                <a href="./posts/troubleshooting-home-assistant" target="_blank" rel="noopener"
+              <article data-tag="Short tips">
+                <a href="./posts/network-card-froze-server" target="_blank" rel="noopener"
                   ><figure>
                     <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
                       <g>
                         <g class="fl">
-                          <rect x="26" y="20" width="188" height="120" rx="9" class="b" />
-                          <circle cx="40" cy="30" r="3.5" class="a" />
+                          <path
+                            d="M120 16a34 34 0 0 0-20 61c6 5 8 10 8 16h24c0-6 2-11 8-16a34 34 0 0 0-20-61z"
+                            class="a"
+                          />
+                          <rect x="106" y="96" width="28" height="22" rx="4" class="b" />
                         </g>
                         <g class="ol">
-                          <rect x="26" y="20" width="188" height="120" rx="9" class="k" />
-                          <path d="M26 40h188" class="k" />
-                          <circle cx="40" cy="30" r="3.5" class="k" />
-                          <circle cx="52" cy="30" r="3.5" class="k" />
-                          <circle cx="64" cy="30" r="3.5" class="k" />
-                          <path d="M42 57l8 6-8 6" class="k" />
-                          <path d="M58 63h64" class="k" />
-                          <path d="M130 63h30" class="s" />
-                          <path d="M42 80h110M42 91h86M42 102h128" class="t" />
-                          <path d="M42 115l8 6-8 6" class="k" />
-                          <rect
-                            class="blink"
-                            x="58"
-                            y="114"
-                            width="10"
-                            height="14"
-                            rx="1.5"
-                            class="A"
+                          <path
+                            d="M120 16a34 34 0 0 0-20 61c6 5 8 10 8 16h24c0-6 2-11 8-16a34 34 0 0 0-20-61z"
+                            class="k"
                           />
+                          <rect x="106" y="96" width="28" height="22" rx="4" class="k" />
+                          <path d="M106 103h28M106 110h28" class="t" />
+                          <path d="M114 118h12l-3 7h-6z" class="k" />
+                          <path d="M112 68l4-12 4 12 4-12 4 12M116 80v14M124 80v14" class="s" />
+                          <path d="M166 36a22 22 0 0 1 22 22M166 22a36 36 0 0 1 36 36" class="k" />
+                          <circle cx="167" cy="57" r="3" class="A" />
+                          <path d="M64 52h-14M72 26l-10-8M72 78l-10 8" class="t" />
                         </g>
                       </g>
                     </svg>
                   </figure>
-                  <small>Automation</small
-                  ><strong>Fixing blinking lights and a missing diffuser</strong></a
+                  <small>Short tips</small><strong>A network card that froze my server</strong></a
                 >
               </article>
-              <article data-tag="Homelab">
-                <a href="./posts/offsite-backup-budget" target="_blank" rel="noopener"
+              <article data-tag="Learning library">
+                <a href="./posts/networking-end-to-end" target="_blank" rel="noopener"
                   ><figure>
                     <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
                       <g>
@@ -569,46 +601,10 @@
                       </g>
                     </svg>
                   </figure>
-                  <small>Homelab</small><strong>Off-site backups on a budget</strong></a
+                  <small>Learning library</small><strong>Networking end to end</strong></a
                 >
               </article>
               <article data-tag="Homelab">
-                <a href="./posts/restored-a-backup" target="_blank" rel="noopener"
-                  ><figure>
-                    <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
-                      <g>
-                        <g class="fl">
-                          <rect x="26" y="20" width="188" height="120" rx="9" class="b" />
-                          <circle cx="40" cy="30" r="3.5" class="a" />
-                        </g>
-                        <g class="ol">
-                          <rect x="26" y="20" width="188" height="120" rx="9" class="k" />
-                          <path d="M26 40h188" class="k" />
-                          <circle cx="40" cy="30" r="3.5" class="k" />
-                          <circle cx="52" cy="30" r="3.5" class="k" />
-                          <circle cx="64" cy="30" r="3.5" class="k" />
-                          <path d="M42 57l8 6-8 6" class="k" />
-                          <path d="M58 63h64" class="k" />
-                          <path d="M130 63h30" class="s" />
-                          <path d="M42 80h110M42 91h86M42 102h128" class="t" />
-                          <path d="M42 115l8 6-8 6" class="k" />
-                          <rect
-                            class="blink"
-                            x="58"
-                            y="114"
-                            width="10"
-                            height="14"
-                            rx="1.5"
-                            class="A"
-                          />
-                        </g>
-                      </g>
-                    </svg>
-                  </figure>
-                  <small>Homelab</small><strong>Proving my backup works</strong></a
-                >
-              </article>
-              <article data-tag="Automation">
                 <a href="./posts/telegram-brief-n8n" target="_blank" rel="noopener"
                   ><figure>
                     <svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
@@ -626,11 +622,11 @@
                       </g>
                     </svg>
                   </figure>
-                  <small>Automation</small><strong>A Telegram briefing with n8n</strong></a
+                  <small>Homelab</small><strong>A Telegram briefing with n8n</strong></a
                 >
               </article>
             </div>
-            <button id="more">Show all 11 projects ↓</button>
+            <button id="more">Show all 12 projects ↓</button>
             <p hidden>No matches. Try another topic.</p>
           </div>
         </div>
@@ -674,7 +670,7 @@
         <div class="copy" id="read"><!--ARTICLE--></div>
         <footer>
           <small>MORE FROM THE BENCH</small
-          ><a href="./posts/my-hard-drive-died" target="_blank" rel="noopener"
+          ><a href="./posts/failed-drive-backups" target="_blank" rel="noopener"
             ><svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
               <g>
                 <g class="fl">
@@ -693,7 +689,7 @@
                   />
                 </g>
               </g></svg
-            ><strong>Why one failed drive stopped my server</strong> ↗</a
+            ><strong>A failed drive taught me to take backups seriously</strong> ↗</a
           ><a href="./posts/fit-card-calibration" target="_blank" rel="noopener"
             ><svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
               <g>
@@ -724,7 +720,7 @@
                 </g>
               </g></svg
             ><strong>Three CAD tools, two slicers, one card</strong> ↗</a
-          ><a href="./posts/restored-a-backup" target="_blank" rel="noopener"
+          ><a href="./posts/bedroom-home-assistant" target="_blank" rel="noopener"
             ><svg class="ill" viewBox="0 0 240 160" aria-hidden="true">
               <g>
                 <g class="fl">
@@ -745,7 +741,7 @@
                   <rect class="blink" x="58" y="114" width="10" height="14" rx="1.5" class="A" />
                 </g>
               </g></svg
-            ><strong>Proving my backup works</strong> ↗</a
+            ><strong>My bedroom on Home Assistant</strong> ↗</a
           >
         </footer>
       </section>

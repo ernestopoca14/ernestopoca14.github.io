@@ -1,7 +1,7 @@
 ---
 title: "My iPad as a second monitor, on a 3D printed stand"
 date: 2026-11-19
-tags: [type/project, engineering/making, engineering/cad, computing/linux]
+tags: [type/project, making/3d-printing, making/cad, learning/linux]
 description: "From idea to second screen in one evening: a stand designed in code, sliced from the command line, printed in 1 h 22 min, and an old iPad working as a monitor for my Linux laptop."
 ---
 

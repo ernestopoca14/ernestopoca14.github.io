@@ -1,7 +1,7 @@
 ---
 title: "Networking end to end, summarized"
 date: 2026-11-17
-tags: [type/learning, computing/networking]
+tags: [type/learning, learning/networking]
 description: "I wanted one short resource that explains networking from the cable to the app, so I built one around my own homelab: 14 lessons, one idea each."
 ---
 

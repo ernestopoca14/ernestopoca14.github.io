@@ -1,5 +1,5 @@
 ---
-title: " Quick tips"
+title: " Short tips"
 date: 2026-10-31
 ---
 

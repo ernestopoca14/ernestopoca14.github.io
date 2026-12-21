@@ -7,7 +7,7 @@ description: "Six days of closing doors on my home server: SSH keys only, a host
 
 ## Why
 
-After [my hard drive died](my-hard-drive-died), I started looking at the whole server with fresh eyes. I'm also working toward a cybersecurity career, so my own homelab is the best place to practice. If I want to defend other people's systems one day, I should start by attacking and fixing my own.
+After [my hard drive died](failed-drive-backups), I started looking at the whole server with fresh eyes. I'm also working toward a cybersecurity career, so my own homelab is the best place to practice. If I want to defend other people's systems one day, I should start by attacking and fixing my own.
 
 The plan: look at the server the way an attacker would, write down every weak spot, and fix them one at a time, **testing each fix**. This is what one week (2026-10-17 → 10-22) looked like.
 

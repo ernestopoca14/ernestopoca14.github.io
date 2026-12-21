@@ -782,3 +782,68 @@ body.inside header a:hover {
     height: 310px;
   }
 }
+
+/* Layout B (2026-12-20): name and intro side by side, the areas in one even row */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 72px);
+  width: 92%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.top .word {
+  position: static;
+  transform: rotate(-6deg);
+  text-align: left;
+}
+.top .intro {
+  text-align: left;
+  border-top: 0;
+  border-left: 1px solid #374052;
+  padding: 0 0 0 clamp(18px, 3vw, 36px);
+  margin: 0;
+  max-width: 420px;
+}
+.map {
+  height: auto;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  gap: 12px;
+  margin-block: clamp(28px, 6svh, 64px) 12px;
+}
+.map button {
+  position: static;
+  transform: none;
+}
+.map button svg {
+  width: clamp(56px, min(10vw, 15svh), 130px);
+}
+@media (max-width: 680px) {
+  .top {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .top .word {
+    text-align: center;
+  }
+  .top .intro {
+    text-align: center;
+    border-left: 0;
+    border-top: 1px solid #374052;
+    padding: 16px 0 0;
+  }
+  .map {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .map button {
+    grid-column: span 2;
+  }
+  .map button:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}

@@ -12,8 +12,8 @@
   --headerFont: system-ui, sans-serif;
   --titleFont: Georgia, serif;
   --bodyFont: Georgia, serif;
-  --a-engineering: #bf582f;
-  --a-computing: #386ca5;
+  --a-making: #bf582f;
+  --a-learning: #386ca5;
   --a-homelab: #227260;
   --a-security: #725696;
 }
@@ -26,8 +26,8 @@
   --secondary: #8ddcc2;
   --tertiary: #ffae81;
   --focus: #8ddcc2;
-  --a-engineering: #ff996f;
-  --a-computing: #90c0fc;
+  --a-making: #ff996f;
+  --a-learning: #90c0fc;
   --a-homelab: #82dabb;
   --a-security: #c7a2e9;
 }

@@ -1,16 +1,13 @@
 import { h } from "preact"
 import { AREA_NAME, fmtDate, ill, posts } from "../site-shell/shared.js"
 
-const featured = "posts/my-hard-drive-died"
+const featured = "posts/failed-drive-backups"
 const art = {
   "3d-printing-calibration": "tiles",
   "fit-card-calibration": "card",
   "microcord-pliers-handles": "pliers",
   "ipad-second-monitor-stand": "tablet",
-  "restored-a-backup": "terminal",
   "telegram-brief-n8n": "report",
-  "offsite-backup-budget": "drive",
-  "troubleshooting-home-assistant": "terminal",
 }
 
 function drawing(post) {
@@ -83,7 +80,7 @@ const List = ({ fileData, allFiles }) => {
         rest.map((p) => entry(p)),
       ),
     ),
-    small("Tip", "Quick tips"),
+    small("Short tip", "Short tips"),
     small("Learning", "Learning archive"),
   )
 }
