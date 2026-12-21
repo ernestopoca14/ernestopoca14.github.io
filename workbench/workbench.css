@@ -1,3 +1,19 @@
+:root {
+  /* Transformative Teal (picked 2026-12-20): one theme for the whole site */
+  --bg: #0b2b2e;
+  --card: #0f363a;
+  --card-2: #144448;
+  --text: #e6f2f0;
+  --muted: #9bbdb8;
+  --line: #1e4c50;
+  --sketch: #2f6a6e;
+  --dot: #3ed1c01f;
+  --accent: #3ed1c0;
+  --on-accent: #0b2b2e;
+  --warm: #ffb36b;
+  --cool: #7fd8ff;
+  color-scheme: dark;
+}
 * {
   box-sizing: border-box;
 }
@@ -6,7 +22,7 @@ body {
 }
 main {
   font: 14px/1.4 system-ui;
-  color: #192929;
+  color: var(--text);
   container-type: inline-size;
 }
 section {
@@ -39,7 +55,7 @@ footer a {
 }
 header {
   padding-bottom: 16px;
-  border-bottom: 1px solid #8886;
+  border-bottom: 1px solid var(--line);
 }
 nav {
   font: 12px monospace;
@@ -67,13 +83,13 @@ figure {
   fill: var(--c);
 }
 .fl .b {
-  fill: color-mix(in srgb, var(--c) 28%, white);
+  fill: color-mix(in srgb, var(--c) 28%, var(--bg));
 }
 .fl .p {
-  fill: white;
+  fill: var(--text);
 }
 .ol :is(.k, .t, .s) {
-  stroke: var(--ink, #152f32);
+  stroke: var(--ink, var(--text));
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -87,12 +103,12 @@ figure {
 }
 .sky {
   background:
-    radial-gradient(#6b81a32b 1px, transparent 1px) 0 0/18px 18px,
-    #101523;
-  color: #f0f1ef;
+    radial-gradient(var(--dot) 1px, transparent 1px) 0 0/18px 18px,
+    var(--bg);
+  color: var(--text);
 }
 .sky header b {
-  color: #c2ef88;
+  color: var(--accent);
 }
 .map {
   height: clamp(350px, 65cqw, 470px);
@@ -112,11 +128,11 @@ figure {
   transform: translate(-50%, -50%) rotate(-9deg);
 }
 em {
-  color: #c2ef88;
+  color: var(--accent);
 }
 .map button {
   color: var(--c);
-  --ink: #f1eee6;
+  --ink: var(--text);
   font: 12px monospace;
   white-space: nowrap;
   padding: 5px;
@@ -132,21 +148,21 @@ em {
   transform: rotate(7deg) scale(1.1);
 }
 .map button[aria-pressed="true"] {
-  background: #23334a;
+  background: var(--card-2);
   outline: 1px solid var(--c);
 }
 .sky aside a {
   display: block;
-  border-top: 1px solid #ffffff30;
+  border-top: 1px solid var(--line);
   padding: 9px 0;
   font-size: 14px;
 }
 .work {
-  background: #f6f7f5;
+  background: var(--bg);
 }
 .work header b {
   font-size: 20px;
-  color: #005c56;
+  color: var(--accent);
   letter-spacing: -0.7px;
 }
 .bar {
@@ -157,12 +173,12 @@ em {
   letter-spacing: -1px;
 }
 .bar input {
-  background: white;
-  border: 1px solid #cdd5d3;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 6px;
   padding: 9px;
   width: 42%;
-  color: #192929;
+  color: var(--text);
   cursor: text;
 }
 .catalog {
@@ -183,11 +199,11 @@ em {
   border-radius: 5px;
 }
 .work button:hover {
-  background: #dde8e6;
+  background: var(--card-2);
 }
 .work button[aria-pressed="true"] {
-  background: #005c56;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .grid {
   display: grid;
@@ -195,8 +211,8 @@ em {
   gap: 12px;
 }
 article {
-  background: white;
-  border: 1px solid #dde2de;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -205,21 +221,21 @@ article a {
   padding: 10px;
 }
 figure {
-  background: #e3ede9;
-  --c: #53aaa2;
+  background: var(--card);
+  --c: var(--accent);
   padding: 14px;
   margin: -10px -10px 10px;
 }
 article:nth-child(3n + 2) figure {
-  background: #f5e8d6;
-  --c: #ed9356;
+  background: var(--card);
+  --c: var(--warm);
 }
 article:nth-child(3n) figure {
-  background: #e6e8f3;
-  --c: #91a4e9;
+  background: var(--card);
+  --c: var(--cool);
 }
 article small {
-  color: #00635e;
+  color: var(--accent);
 }
 article strong {
   display: block;
@@ -228,11 +244,11 @@ article strong {
 }
 #more {
   margin-top: 10px;
-  color: #005c56;
+  color: var(--accent);
 }
 .paper {
-  background: #f9f4e8;
-  color: #25231e;
+  background: var(--bg);
+  color: var(--text);
 }
 .paper header {
   border-bottom: 3px solid;
@@ -249,7 +265,7 @@ article strong {
   margin: 32px 0;
 }
 .paper small {
-  color: #ab351d;
+  color: var(--warm);
 }
 .hero h1 {
   font: bold 7.3cqw/0.96 Georgia;
@@ -261,11 +277,11 @@ article strong {
 }
 .hero a {
   font-weight: 700;
-  border-bottom: 2px solid #c94324;
+  border-bottom: 2px solid var(--warm);
 }
 .test {
   text-align: center;
-  background: #efe9d9;
+  background: var(--card);
   padding: 10px 0 18px;
 }
 .test svg {
@@ -275,11 +291,11 @@ article strong {
 .test button {
   font: bold 13px monospace;
   padding: 7px 9px;
-  border: 1px solid #bdb7a8;
+  border: 1px solid var(--line);
 }
 .test button[aria-pressed="true"] {
-  background: #b7381c;
-  color: white;
+  background: var(--warm);
+  color: var(--on-accent);
 }
 output {
   display: block;
@@ -290,7 +306,7 @@ footer {
   padding-top: 12px;
 }
 footer a {
-  border-bottom: 1px solid #c5bda9;
+  border-bottom: 1px solid var(--line);
   padding: 9px 0;
   font: 17px Georgia;
 }
@@ -299,7 +315,7 @@ footer strong {
 }
 footer .ill {
   width: 63px;
-  --c: #e9744c;
+  --c: var(--warm);
 }
 @container (max-width:580px) {
   .catalog,
@@ -346,8 +362,8 @@ footer .ill {
 }
 
 body {
-  background: #101523;
-  color: white;
+  background: var(--bg);
+  color: var(--on-accent);
   font-family: system-ui;
 }
 header,
@@ -362,7 +378,7 @@ header {
   padding: 20px 0;
   margin: 0 auto;
   width: 92%;
-  color: #eef1fa;
+  color: var(--text);
 }
 header a:first-child {
   font: bold 21px Georgia;
@@ -378,7 +394,7 @@ nav {
 }
 nav a:hover,
 header > a:hover {
-  color: #c2ef88;
+  color: var(--accent);
 }
 section {
   border-radius: 0;
@@ -401,19 +417,19 @@ section {
 }
 .map button:hover,
 .map button:focus-visible {
-  background: #222d42;
+  background: var(--card-2);
   outline: 1px solid var(--c);
 }
 .map button .ol .k,
 .map button .ol .t {
-  stroke: #445267;
+  stroke: var(--sketch);
 }
 .map button .fl .b {
   fill: var(--c);
 }
 .prompt {
   text-align: center;
-  color: #b9c6da;
+  color: var(--muted);
   font: 13px monospace;
 }
 .work {
@@ -479,18 +495,18 @@ section {
 .copy td {
   text-align: left;
   padding: 10px 6px;
-  border-bottom: 1px solid #bcb7a8;
+  border-bottom: 1px solid var(--line);
 }
 .copy th {
-  background: #eae3d2;
+  background: var(--card);
 }
 .copy a {
-  color: #953821;
+  color: var(--warm);
   text-decoration: underline;
 }
 .copy p:has(img) + p {
   font: 14px system-ui;
-  color: #62594e;
+  color: var(--muted);
 }
 .paper .hero p {
   font-size: 19px;
@@ -508,14 +524,14 @@ section {
   border-radius: 10px;
 }
 .articleMode {
-  background: #f9f4e8;
+  background: var(--bg);
 }
 .articleMode header {
-  color: #292623;
-  border-color: #b2aa9d;
+  color: var(--text);
+  border-color: var(--line);
 }
 .articleMode header a:hover {
-  color: #a53c23;
+  color: var(--warm);
 }
 .articleMode .A,
 .articleMode .B,
@@ -523,7 +539,7 @@ body:not(.articleMode) .C {
   display: none;
 }
 .work button:focus-visible {
-  outline: 2px solid #df8449;
+  outline: 2px solid var(--warm);
 }
 @media (max-width: 640px) {
   nav {
@@ -623,17 +639,17 @@ body.inside .A {
 }
 body.inside,
 body.inside .work {
-  background: #f6f7f5;
+  background: var(--bg);
 }
 body.inside header {
-  color: #132f33;
+  color: var(--text);
 }
 body.inside header a:hover {
-  color: #00635e;
+  color: var(--accent);
 }
 .back a {
   font-weight: 600;
-  color: #00635e;
+  color: var(--accent);
 }
 .heading {
   display: flex;
@@ -738,16 +754,16 @@ body.inside header a:hover {
 }
 .intro {
   text-align: center;
-  color: #c5cfe1;
+  color: var(--muted);
   text-wrap: balance;
-  border-top: 1px solid #374052;
+  border-top: 1px solid var(--line);
   padding-top: 20px;
   margin: 22px auto 0;
   max-width: 640px;
   font: 16px/1.6 system-ui;
 }
 .intro strong {
-  color: #c2ef88;
+  color: var(--accent);
   display: block;
   margin-bottom: 7px;
   font: normal 24px/1.3 Georgia;
@@ -761,7 +777,7 @@ body.inside header a:hover {
 }
 .archive {
   padding-block: 26px;
-  color: #005c56;
+  color: var(--accent);
 }
 @media (max-width: 680px) {
   .intro {
@@ -801,7 +817,7 @@ body.inside header a:hover {
 .top .intro {
   text-align: left;
   border-top: 0;
-  border-left: 1px solid #374052;
+  border-left: 1px solid var(--line);
   padding: 0 0 0 clamp(18px, 3vw, 36px);
   margin: 0;
   max-width: 420px;
@@ -832,7 +848,7 @@ body.inside header a:hover {
   .top .intro {
     text-align: center;
     border-left: 0;
-    border-top: 1px solid #374052;
+    border-top: 1px solid var(--line);
     padding: 16px 0 0;
   }
   .map {

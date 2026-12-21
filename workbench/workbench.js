@@ -80,7 +80,7 @@ function enter(btn, box) {
   const x = box.left + box.width / 2,
     y = box.top + box.height / 2
   const overlay = document.createElement("div")
-  overlay.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:10;background:#f6f7f5"
+  overlay.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:10;background:#0b2b2e"
   const ghost = icon.cloneNode(true)
   ghost.style.cssText =
     "position:absolute;left:" +
@@ -99,7 +99,7 @@ function enter(btn, box) {
   overlay.animate(
     [
       { clipPath: clip(box.width * 0.64), background: btn.style.getPropertyValue("--c") },
-      { clipPath: clip(Math.hypot(innerWidth, innerHeight)), background: "#f6f7f5" },
+      { clipPath: clip(Math.hypot(innerWidth, innerHeight)), background: "#0b2b2e" },
     ],
     opts,
   )
@@ -156,7 +156,7 @@ function show() {
     const old = document.createElement("div")
     old.setAttribute("inert", "")
     old.style.cssText =
-      "position:fixed;inset:0;display:flex;flex-direction:column;background:#101523;pointer-events:none;z-index:9"
+      "position:fixed;inset:0;display:flex;flex-direction:column;background:#0b2b2e;pointer-events:none;z-index:9"
     old.innerHTML = $("header").outerHTML + $(".A").outerHTML
     old.lastChild.style.display = "flex"
     document.body.append(old)
