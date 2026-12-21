@@ -1,35 +1,37 @@
 /* A reading column for articles and a broader illustrated project index. */
-:root:root:root:root {
-  --light: #fcfaf5;
-  --lightgray: #d6ded7;
-  --gray: #536762;
-  --darkgray: #223734;
-  --dark: #172f2b;
-  --secondary: #0b6755;
-  --tertiary: #a14724;
-  --focus: #206758;
+/* Transformative Teal (2026-12-20): one theme, light and dark the same */
+:root:root:root:root,
+:root:root:root:root[saved-theme="dark"] {
+  --light: #0b2b2e;
+  --lightgray: #1e4c50;
+  --gray: #9bbdb8;
+  --darkgray: #e6f2f0;
+  --dark: #f2faf8;
+  --secondary: #3ed1c0;
+  --tertiary: #ffb36b;
+  --focus: #3ed1c0;
   --measure: 700px;
   --headerFont: system-ui, sans-serif;
   --titleFont: Georgia, serif;
   --bodyFont: Georgia, serif;
-  --a-making: #bf582f;
-  --a-learning: #386ca5;
-  --a-homelab: #227260;
-  --a-security: #725696;
-}
-:root:root:root:root[saved-theme="dark"] {
-  --light: #101d1d;
-  --lightgray: #384c48;
-  --gray: #b4c8c3;
-  --darkgray: #e1ece6;
-  --dark: #fbf6eb;
-  --secondary: #8ddcc2;
-  --tertiary: #ffae81;
-  --focus: #8ddcc2;
-  --a-making: #ff996f;
-  --a-learning: #90c0fc;
-  --a-homelab: #82dabb;
-  --a-security: #c7a2e9;
+  --a-homelab: #7fd8ff;
+  --a-making: #ffb36b;
+  --a-security: #ff8a80;
+  --a-learning: #3ed1c0;
+  --ab-homelab: #173f52;
+  --af-homelab: #bfeaff;
+  --ab-making: #4a3624;
+  --af-making: #ffd9b3;
+  --ab-security: #4d2c2f;
+  --af-security: #ffc9c3;
+  --ab-learning: #12464a;
+  --af-learning: #b8f0e8;
+  --ab-gray: #144448;
+  --af-gray: #c6dcd8;
+  --side: #0f363a;
+  --call: #0f363a;
+  --highlight: rgba(62, 209, 192, 0.12);
+  color-scheme: dark;
 }
 body[data-slug="index"] {
   --measure: 1040px;

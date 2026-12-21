@@ -24,27 +24,27 @@ configuration:
       body: Inter
       code: IBM Plex Mono
     colors:
-      # From the expenses app: Yeezy Bone (light), Amazonia (dark)
+      # Transformative Teal (2026-12-20): one theme, the same in both modes
       lightMode:
-        light: "#EDE6DA"
-        lightgray: "#D8C8AE"
-        gray: "#6F6555"
-        darkgray: "#2E2B27"
-        dark: "#2E2B27"
-        secondary: "#76604A"
-        tertiary: "#944123"
-        highlight: rgba(118, 96, 74, 0.13)
-        textHighlight: "#fff23688"
+        light: "#0B2B2E"
+        lightgray: "#1E4C50"
+        gray: "#9BBDB8"
+        darkgray: "#E6F2F0"
+        dark: "#E6F2F0"
+        secondary: "#3ED1C0"
+        tertiary: "#FFB36B"
+        highlight: rgba(62, 209, 192, 0.12)
+        textHighlight: "#3ED1C055"
       darkMode:
-        light: "#0E1A14"
-        lightgray: "#26382D"
-        gray: "#93A89A"
-        darkgray: "#E3EFE6"
-        dark: "#E3EFE6"
-        secondary: "#3FBF7F"
-        tertiary: "#009ccf"
-        highlight: rgba(63, 191, 127, 0.13)
-        textHighlight: "#b3aa0288"
+        light: "#0B2B2E"
+        lightgray: "#1E4C50"
+        gray: "#9BBDB8"
+        darkgray: "#E6F2F0"
+        dark: "#E6F2F0"
+        secondary: "#3ED1C0"
+        tertiary: "#FFB36B"
+        highlight: rgba(62, 209, 192, 0.12)
+        textHighlight: "#3ED1C055"
 plugins:
   - source: github:quartz-community/created-modified-date
     enabled: true
@@ -168,7 +168,8 @@ plugins:
       position: left
       priority: 10
   - source: github:quartz-community/darkmode
-    enabled: true
+    # Off: one theme (Transformative Teal), so a light/dark switch would do nothing.
+    enabled: false
     layout:
       position: left
       priority: 30
@@ -218,7 +219,6 @@ plugins:
       includedProperties:
         - description
         - tags
-        - aliases
       excludedProperties: []
       hidePropertiesView: false
       delimiters: ---
