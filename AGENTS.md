@@ -1,6 +1,6 @@
 # AGENTS.md
 
-My public blog (Quartz v5), published at https://ernestopoca14.github.io. **Kind: 🌐 website.** **Public repo.**
+My public blog (Quartz v5), published at https://blog.netohomelab.com (a Cloudflare Worker in front of GitHub Pages, https://ernestopoca14.github.io). **Kind: 🌐 website.** **Public repo.**
 
 General rules: `~/code/agent-kit/rules/personal.md`. New posts: `draft-post` skill (drafts in the vault, privacy check first).
 
