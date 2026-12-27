@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Try the MiniMac screen</title>
+<style>
+body{margin:0;background:#0b2b2e;color:#e6f2f0;font:15px system-ui,sans-serif;text-align:center;padding:12px}
+.mac{max-width:320px;margin:auto;background:#1b1d1f;border-radius:14px;padding:18px 18px 34px}
+canvas{display:block;width:100%;background:#05080a;border-radius:8px;image-rendering:pixelated}
+.row{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto}
+button{font:inherit;font-size:20px;min:0;width:56px;height:44px;border-radius:8px;border:1px solid #3ed1c0;background:#0f363a;color:inherit;cursor:pointer}
+output{min-width:110px;font-weight:600}small{color:#9bbdb8}
+</style>
+<div class="mac"><canvas width="128" height="64" role="img" aria-label="MiniMac screen"></canvas></div>
+<div class="row"><button id="prev" aria-label="Previous mode">◀</button><output aria-live="polite"></output><button id="next" aria-label="Next mode">▶</button></div>
+<small>A browser copy of the idea, with made-up numbers.</small>
+<script>
+const c = document.querySelector("canvas"), g = c.getContext("2d", { willReadFrequently: true })
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches
+const quotes = [["Measure twice,", "print once."], ["Small test first,", "big print after."], ["Still up.", "Still humming."]]
+const drops = Array.from({ length: 21 }, () => Math.random() * 64)
+const text = (s, x, y, align = "left") => { g.textAlign = align; g.fillText(s, x, y) }
+const modes = {
+  Server(t) {
+    const cpu = Math.round(9 + 6 * Math.sin(t / 7))
+    text("CPU " + cpu + "%", 2, 9); text("RAM 61%", 126, 9, "right"); text("Up 12d  Guests 5/5", 2, 20)
+    ;[["BOOT", 42], ["DATA", 73]].forEach(([n, v], i) => { const y = 25 + i * 11; text(n, 2, y + 7); g.strokeRect(30.5, y + .5, 70, 7); g.fillRect(32, y + 2, v * .67, 4); text(v + "%", 126, y + 7, "right") })
+    text("SERVER", 2, 60); text("all up", 126, 60, "right")
+  },
+  Quotes(t) {
+    quotes[Math.floor(t / 40) % quotes.length].forEach((l, i) => text(l, 64, 22 + i * 13, "center"))
+    text("quote", 64, 60, "center")
+  },
+  "Code rain"() {
+    drops.forEach((y, i) => { for (let k = 0; k < 4; k++) text(Math.random() < .5 ? "1" : "0", i * 6 + 1, y - k * 9); if (!still) drops[i] = y > 90 ? 0 : y + 2 + (i % 3) })
+  },
+  Graph(t) {
+    text("Temperature (made up)", 2, 9)
+    g.beginPath(); for (let x = 0; x < 128; x += 4) g.lineTo(x, 30 + 9 * Math.sin((x + t * 3) / 17) + 3 * Math.sin((x + t * 3) / 5)); g.stroke()
+    text("10 min", 2, 60); text("48 C", 126, 60, "right")
+  },
+}
+const names = Object.keys(modes)
+let at = Math.max(0, names.indexOf(decodeURIComponent(location.hash.slice(1)))), t = 0
+function draw() {
+  g.clearRect(0, 0, 128, 64); g.fillStyle = g.strokeStyle = "#fff"; g.font = "9px monospace"
+  modes[names[at]](t)
+  // hard on/off pixels, yellow bottom strip like the real two-colour screen
+  const img = g.getImageData(0, 0, 128, 64), d = img.data
+  for (let i = 0; i < d.length; i += 4) {
+    const on = d[i + 3] > 90, low = i / 4 >= 128 * 48
+    d.set(on ? (low ? [255, 228, 74, 255] : [127, 233, 255, 255]) : [5, 8, 10, 255], i)
+  }
+  g.putImageData(img, 0, 0)
+  document.querySelector("output").textContent = names[at]
+}
+const step = (n) => { at = (at + n + names.length) % names.length; draw() }
+prev.onclick = () => step(-1); next.onclick = () => step(1)
+addEventListener("keydown", (e) => e.key === "ArrowLeft" ? step(-1) : e.key === "ArrowRight" && step(1))
+draw(); if (!still) setInterval(() => { t++; draw() }, 120)
+</script>

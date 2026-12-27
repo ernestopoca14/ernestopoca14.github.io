@@ -1,7 +1,7 @@
 ---
 title: Topics
 date: 2026-10-31
-modified: 2026-12-20
+modified: 2026-12-26
 ---
 
 Posts grouped by area and topic. A post can sit in more than one topic. To see everything in order, see the [[posts/index|Timeline]].
@@ -18,6 +18,7 @@ Posts grouped by area and topic. A post can sit in more than one topic. To see e
 
 - [3D printing](tags/making/3d-printing)
 - [CAD](tags/making/cad)
+- [Electronics](tags/making/electronics)
 - [Hand tools](tags/making/hand-tools)
 
 [All Making posts](tags/making)
