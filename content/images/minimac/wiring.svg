@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" font-family="sans-serif" font-size="16" text-anchor="middle" role="img">
+<style>rect{fill:#e8f6f4;stroke:#0f766e;stroke-width:2}text{fill:#10292b}line{stroke:#0f766e;stroke-width:3}.h{font-weight:bold}@media(prefers-color-scheme:dark){rect{fill:#0f363a;stroke:#3ed1c0}text{fill:#e6f2f0}line{stroke:#3ed1c0}}</style>
+<rect x="6" y="10" width="100" height="210" rx="8"/><rect x="254" y="10" width="100" height="210" rx="8"/>
+<text class="h" x="56" y="36">ESP32</text><text class="h" x="304" y="36">OLED</text>
+<line x1="106" y1="70" x2="254" y2="70"/><text x="56" y="75">3V3</text><text x="180" y="62">power</text><text x="304" y="75">VCC</text>
+<line x1="106" y1="112" x2="254" y2="112"/><text x="56" y="117">GND</text><text x="180" y="104">ground</text><text x="304" y="117">GND</text>
+<line x1="106" y1="154" x2="254" y2="154"/><text x="56" y="159">D21</text><text x="180" y="146">I²C data</text><text x="304" y="159">SDA</text>
+<line x1="106" y1="196" x2="254" y2="196"/><text x="56" y="201">D22</text><text x="180" y="188">I²C clock</text><text x="304" y="201">SCL</text>
+</svg>
