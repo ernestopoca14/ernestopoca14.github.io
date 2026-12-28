@@ -799,68 +799,111 @@ body.inside header a:hover {
   }
 }
 
-/* Layout B (2026-12-20): name and intro side by side, the areas in one even row */
+/* Orbit (2026-12-27): name and intro in the middle, the areas around them */
+.A .map {
+  position: relative;
+  display: block;
+  height: 680px;
+  max-width: 1100px;
+  margin-block: 8px 12px;
+}
+.A .map::before {
+  content: "";
+  position: absolute;
+  inset: 13% 16%;
+  border: 1px dashed var(--sketch);
+  border-radius: 50%;
+}
 .top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(24px, 5vw, 72px);
-  width: 92%;
-  max-width: 1080px;
-  margin: 0 auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(380px, 88%);
+  text-align: center;
 }
 .top .word {
   position: static;
-  transform: rotate(-6deg);
-  text-align: left;
+  transform: none;
+  font-size: 46px;
 }
 .top .intro {
-  text-align: left;
-  border-top: 0;
-  border-left: 1px solid var(--line);
-  padding: 0 0 0 clamp(18px, 3vw, 36px);
-  margin: 0;
-  max-width: 420px;
+  border: 0;
+  padding: 0;
+  margin: 14px 0 0;
+  font-size: 15px;
 }
-.map {
-  height: auto;
-  display: flex;
-  justify-content: space-evenly;
-  align-items: flex-end;
-  gap: 12px;
-  margin-block: clamp(28px, 6svh, 64px) 12px;
+.top .intro strong {
+  font-size: 18px;
 }
-.map button {
-  position: static;
+.A .map button {
+  position: absolute;
+  translate: -50% -50%;
   transform: none;
 }
-.map button svg {
-  width: clamp(56px, min(10vw, 15svh), 130px);
+.A .map button small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.A .map button svg {
+  width: 120px;
+}
+.A .map button:nth-of-type(1) {
+  left: 50%;
+  top: 13%;
+}
+.A .map button:nth-of-type(2) {
+  left: 84%;
+  top: 40%;
+}
+.A .map button:nth-of-type(3) {
+  left: 70%;
+  top: 85%;
+}
+.A .map button:nth-of-type(4) {
+  left: 30%;
+  top: 85%;
+}
+.A .map button:nth-of-type(5) {
+  left: 16%;
+  top: 40%;
 }
 @media (max-width: 680px) {
+  .A .map::before {
+    display: none;
+  }
   .top {
-    flex-direction: column;
-    gap: 18px;
+    top: 54%;
   }
   .top .word {
-    text-align: center;
+    font-size: 34px;
   }
   .top .intro {
-    text-align: center;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-    padding: 16px 0 0;
+    font-size: 13px;
   }
-  .map {
-    height: auto;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
+  .A .map button svg {
+    width: 82px;
   }
-  .map button {
-    grid-column: span 2;
+  .A .map button:nth-of-type(1) {
+    top: 10%;
   }
-  .map button:nth-child(4) {
-    grid-column: 2 / span 2;
+  .A .map button:nth-of-type(2) {
+    left: 82%;
+    top: 25%;
+  }
+  .A .map button:nth-of-type(3) {
+    left: 73%;
+    top: 88%;
+  }
+  .A .map button:nth-of-type(4) {
+    left: 27%;
+    top: 88%;
+  }
+  .A .map button:nth-of-type(5) {
+    left: 18%;
+    top: 25%;
   }
 }
 

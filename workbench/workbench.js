@@ -136,11 +136,17 @@ function enter(btn, box) {
     ),
   )
 }
+// the button's own text, without the post count under it
+const label = (n) =>
+  [...n.childNodes]
+    .map((c) => (c.nodeType === 3 ? c.data : ""))
+    .join("")
+    .trim()
 nodes.forEach((btn, i) => (btn.onclick = () => (location.hash = slugs[i])))
 document.querySelectorAll(".work aside button").forEach(
   (b) =>
     (b.onclick = () => {
-      const i = nodes.findIndex((n) => n.textContent.trim() === b.dataset.tag)
+      const i = nodes.findIndex((n) => label(n) === b.dataset.tag)
       const hash = "#" + (slugs[i] || "projects")
       if (location.hash === hash) filterArea(b.dataset.tag)
       else location.hash = hash
@@ -172,7 +178,7 @@ function show() {
   document.body.classList.toggle("in-area", !!btn) // inside one area: no tabs for the others, "All areas" goes back
   window.scrollTo(0, 0)
   if (inside) {
-    const title = btn ? btn.textContent.trim() : "All projects"
+    const title = btn ? label(btn) : "All projects"
     filterArea(title)
     $(".heading h1").textContent = title
     $("#emblem").innerHTML = btn ? btn.querySelector("svg").outerHTML : ""
